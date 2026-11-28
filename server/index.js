@@ -543,6 +543,8 @@ const cleanRoutes = {
   '/gallery': 'gallery.html',
   '/journal': 'journal.html',
   '/article': 'article.html',
+  '/journal/what-is-pilates': 'what-is-pilates.html',
+  '/what-is-pilates': 'what-is-pilates.html',
   '/why-the-reformer-uses-springs': 'why-the-reformer-uses-springs.html',
   '/contact': 'contact.html',
   '/faq': 'faq.html',

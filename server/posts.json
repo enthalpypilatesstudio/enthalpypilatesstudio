@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "post-001",
+    "slug": "what-is-pilates",
+    "title": "What Is Pilates? A Complete Beginner's Guide for India",
+    "category": "Movement Guide",
+    "author": "Ananya Sharma, Lead Certified Reformer Instructor, ENTHALPY",
+    "readingTime": "8 min read",
+    "publishedAt": "2026-12-01T08:00:00+05:30",
+    "featuredImage": "assets/what-is-pilates-banner.jpg",
+    "featuredImageAlt": "A reformer machine in a sunlit Pilates studio with a towel and grip socks on the carriage",
+    "excerpt": "What is Pilates, where did it come from and is it right for you? A plain-English guide to mat and reformer Pilates in India, from ENTHALPY.",
+    "seo": {
+      "metaTitle": "What Is Pilates? A Beginner's Guide for India | ENTHALPY",
+      "metaDescription": "What is Pilates, where did it come from and is it right for you? A plain-English guide to mat and reformer Pilates in India, from ENTHALPY.",
+      "focusKeyword": "what is pilates",
+      "secondaryKeywords": [
+        "pilates meaning in hindi",
+        "pilates kya hai",
+        "pilates exercise",
+        "joseph pilates history",
+        "pilates trend in india"
+      ],
+      "canonicalUrl": "https://enthalpypilatesstudio.com/journal/what-is-pilates",
+      "ogTitle": "What Is Pilates? A Beginner's Guide for India | ENTHALPY",
+      "ogDescription": "What is Pilates, where did it come from and is it right for you? A plain-English guide to mat and reformer Pilates in India, from ENTHALPY."
+    }
+  }
+]
