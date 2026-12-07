@@ -114,6 +114,7 @@
         <a href="studio.html" onclick="window.closeMobileMenu()"><span>Studio</span><span class="n">06</span></a>
         <a href="about.html" onclick="window.closeMobileMenu()"><span>About</span><span class="n">07</span></a>
         <a href="philosophy.html" onclick="window.closeMobileMenu()"><span>Philosophy</span><span class="n">08</span></a>
+        <a href="blog.html" onclick="window.closeMobileMenu()"><span>Blog</span><span class="n">09</span></a>
       </nav>
 
       <div class="mobile-nav-quick-links">

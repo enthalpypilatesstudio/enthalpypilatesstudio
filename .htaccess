@@ -2,6 +2,12 @@
   RewriteEngine On
   RewriteBase /
 
+  # Blog: old journal URLs -> new blog URLs (301 so links and Google follow)
+  RewriteRule ^journal/?$ /blog [R=301,L]
+  RewriteRule ^journal\.html$ /blog [R=301,L]
+  RewriteRule ^journal/([^/]+)/?$ /$1 [R=301,L]
+  RewriteRule ^blog/([^/]+)/?$ /$1 [R=301,L]
+
   # Serve existing files and directories directly
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d

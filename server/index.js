@@ -541,11 +541,11 @@ const cleanRoutes = {
   '/philosophy': 'philosophy.html',
   '/studio': 'studio.html',
   '/gallery': 'gallery.html',
-  '/journal': 'journal.html',
+  '/blog': 'blog.html',
   '/article': 'article.html',
-  '/journal/what-is-pilates': 'what-is-pilates.html',
   '/what-is-pilates': 'what-is-pilates.html',
   '/why-the-reformer-uses-springs': 'why-the-reformer-uses-springs.html',
+  '/reformer-pilates-for-men': 'reformer-pilates-for-men.html',
   '/contact': 'contact.html',
   '/faq': 'faq.html',
   '/book': 'book-pass.html',
@@ -560,6 +560,10 @@ const cleanRoutes = {
   '/account-profile': 'account-profile.html',
   '/admin': 'admin.html'
 };
+
+// Old journal URLs now live on the blog (pages use relative asset paths, so keep them at the root)
+app.get(['/journal', '/journal.html'], (req, res) => res.redirect(301, '/blog'));
+app.get(['/journal/:slug', '/blog/:slug'], (req, res) => res.redirect(301, `/${req.params.slug}`));
 
 for (const [routePath, filename] of Object.entries(cleanRoutes)) {
   app.get(routePath, (req, res) => {
