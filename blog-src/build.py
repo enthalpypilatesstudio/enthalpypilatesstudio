@@ -263,7 +263,7 @@ def build_post(post, posts):
         <div class="article-meta">
           <div class="author-badge">{esc(post['authorInitials'])}</div>
           <div>
-            <div style="font-weight: 600; color: var(--espresso);">By {esc(post['author'])}, {esc(post['authorRole'])}</div>
+            <div style="font-weight: 600; color: var(--espresso);">By {esc(post['author'])}{(', ' + esc(post['authorRole'])) if post['authorRole'] else ''}</div>
             <div style="font-size: 13px;">{esc(post['readingTime'])} · Defence Colony, New Delhi</div>
           </div>
         </div>
