@@ -23,3 +23,6 @@ yarn-error.log*
 .idea/
 .vscode/
 
+
+# Local data folder fallback (posts, leads, uploads, admin password)
+.data/

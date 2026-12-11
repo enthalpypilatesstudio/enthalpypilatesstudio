@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "what-is-pilates",
+    "title": "What Is Pilates? A Complete Beginner's Guide for India",
+    "category": "Movement Guide",
+    "excerpt": "What is Pilates, where did it come from and is it right for you? A plain-English guide to mat and reformer Pilates in India, from ENTHALPY.",
+    "readingTime": "8 min read",
+    "tags": ["Beginners", "Pilates basics", "India"],
+    "featuredImage": "/assets/what-is-pilates-banner.jpg",
+    "featuredImageAlt": "A reformer machine in a sunlit Pilates studio with a towel and grip socks on the carriage",
+    "featuredImageCaption": "A reformer in morning light at ENTHALPY Pilates Studio, Defence Colony, New Delhi.",
+    "seo": {
+      "metaTitle": "What Is Pilates? A Beginner's Guide for India | ENTHALPY",
+      "metaDescription": "What is Pilates, where did it come from and is it right for you? A plain-English guide to mat and reformer Pilates in India, from ENTHALPY.",
+      "keywords": "what is pilates, pilates meaning in hindi, pilates kya hai, pilates exercise, joseph pilates history, pilates trend in india"
+    }
+  },
+  {
+    "slug": "why-the-reformer-uses-springs",
+    "title": "Why the Reformer Uses Springs, Not Weights",
+    "category": "The Science",
+    "excerpt": "A dumbbell weighs the same at every point of a lift. A spring does not. Here is how that one difference changes the way your muscles work on the reformer.",
+    "readingTime": "6 min read",
+    "tags": ["Reformer", "Strength", "Technique"],
+    "featuredImage": "/assets/img_hero_studio.jpg",
+    "featuredImageAlt": "Reformer machines with progressive springs at ENTHALPY Pilates Studio",
+    "featuredImageCaption": "The springs under the carriage set the load for every exercise.",
+    "seo": {
+      "metaTitle": "Why the Reformer Uses Springs, Not Weights | ENTHALPY",
+      "metaDescription": "A spring pulls harder the further it stretches. Learn how reformer springs change the way your muscles work, and why slow Pilates feels so hard.",
+      "keywords": "reformer pilates springs, why reformer uses springs, reformer vs weights, pilates spring resistance, reformer pilates technique"
+    }
+  },
+  {
+    "slug": "reformer-pilates-for-men",
+    "title": "Reformer Pilates for Men: The Deep Strength Your Gym Workout Missed",
+    "category": "Athletic Performance",
+    "excerpt": "How reformer Pilates builds the deep core control, hip mobility and stability that heavy lifting leaves out, for lifters, runners and cricketers.",
+    "readingTime": "5 min read",
+    "tags": ["For men", "Strength", "Mobility"],
+    "featuredImage": "/assets/img_class_plank.jpg",
+    "featuredImageAlt": "A man holding a strong plank on a reformer at ENTHALPY, New Delhi",
+    "featuredImageCaption": "Long stretch plank on the reformer: the deep core working against a moving carriage.",
+    "seo": {
+      "metaTitle": "Reformer Pilates for Men: Core, Mobility & Strength | ENTHALPY",
+      "metaDescription": "Why men add reformer Pilates to the gym: deep core strength, hip and hamstring mobility and joint-friendly training, from ENTHALPY in New Delhi.",
+      "keywords": "pilates for men, reformer pilates for men, pilates for men india, core strength for men, pilates for lifters, pilates delhi"
+    }
+  }
+]

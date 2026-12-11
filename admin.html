@@ -1,2234 +1,654 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N5SB346B"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
-<!-- End Google Tag Manager -->
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/svg+xml" href="assets/favicons/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon-180x180.png">
-  <link rel="shortcut icon" href="favicon.ico">
-  <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#4A342A">
-<title>ENTHALPY — Staff Admin & Desk</title>
-<link rel="stylesheet" href="assets/2ac995fe-f613-47da-bff5-3139b874b26e.js">
+<meta name="robots" content="noindex, nofollow">
+<title>ENTHALPY Admin</title>
+<link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg">
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-/* ENTHALPY Admin Design Tokens */
-:root {
-  --linen: #F5F1EA;
-  --khaki: #D7C9B8;
-  --camel: #B2967D;
-  --cocoa: #7D5A44;
-  --espresso: #4A342A;
-  --paper: #FAF8F5;
-  --white: #FFFFFF;
-  --card-bg: #FFFFFF;
-  --line: #E6DFD5;
-  --success: #3A6B4C;
-  --success-bg: #EDF5F0;
-  --warning: #946221;
-  --warning-bg: #FAF3E8;
-  --danger: #8C2B2B;
-  --danger-bg: #FDF0F0;
-  --sans: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --serif: 'Cormorant Garamond', Georgia, serif;
-}
-
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: var(--linen);
-  color: var(--espresso);
-  font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Header & Top Bar */
-.admin-header {
-  background: var(--espresso);
-  color: var(--linen);
-  padding: 12px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-}
-.brand-group {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.brand-name {
-  font-family: var(--serif);
-  font-size: 22px;
-  letter-spacing: 0.15em;
-  font-weight: 500;
-  text-transform: uppercase;
-}
-.badge-admin {
-  background: rgba(215, 201, 184, 0.2);
-  color: var(--khaki);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  padding: 3px 8px;
-  border-radius: 4px;
-  text-transform: uppercase;
-}
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.desk-mode-indicator {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--khaki);
-}
-.live-dot {
-  width: 8px;
-  height: 8px;
-  background: #4ade80;
-  border-radius: 50%;
-  box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
-  animation: pulse 2s infinite;
-}
-@keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.9); }
-}
-.btn-site-link {
-  color: var(--linen);
-  text-decoration: none;
-  font-size: 12px;
-  border: 1px solid rgba(245, 241, 234, 0.25);
-  padding: 5px 12px;
-  border-radius: 6px;
-  transition: all 0.2s;
-}
-.btn-site-link:hover {
-  background: rgba(255,255,255,0.1);
-  border-color: var(--linen);
-}
-
-/* Navigation Tabs */
-.admin-nav {
-  background: #FAF7F2;
-  border-bottom: 1px solid var(--line);
-  padding: 0 24px;
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-}
-.nav-tab {
-  background: none;
-  border: none;
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--cocoa);
-  padding: 14px 16px;
-  cursor: pointer;
-  position: relative;
-  transition: color 0.2s;
-  white-space: nowrap;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.nav-tab:hover { color: var(--espresso); }
-.nav-tab.active {
-  color: var(--espresso);
-}
-.nav-tab.active::after {
-  content: '';
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--espresso);
-}
-.tab-count {
-  background: var(--line);
-  color: var(--espresso);
-  font-size: 11px;
-  padding: 1px 6px;
-  border-radius: 10px;
-}
-
-/* Layout Content */
-.admin-content {
-  flex: 1;
-  padding: 24px;
-  max-width: 1400px;
-  width: 100%;
-  margin: 0 auto;
-}
-
-/* Stat Cards */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.stat-card {
-  background: var(--card-bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 16px 20px;
-  box-shadow: 0 1px 3px rgba(74, 52, 42, 0.04);
-}
-.stat-label {
-  font-size: 12px;
-  color: var(--cocoa);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-.stat-value {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--espresso);
-  font-family: var(--sans);
-}
-.stat-sub {
-  font-size: 12px;
-  color: var(--camel);
-  margin-top: 4px;
-}
-
-/* Section Containers */
-.panel-section {
-  display: none;
-}
-.panel-section.active {
-  display: block;
-}
-
-/* Table Card */
-.table-card {
-  background: var(--card-bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 1px 4px rgba(74, 52, 42, 0.04);
-}
-.card-header-bar {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.card-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--espresso);
-}
-.card-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.search-input {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-family: var(--sans);
-  color: var(--espresso);
-  width: 240px;
-}
-.search-input:focus {
-  outline: none;
-  border-color: var(--camel);
-  background: #FFF;
-}
-.btn {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 8px 16px;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.btn-primary {
-  background: var(--espresso);
-  color: var(--linen);
-}
-.btn-primary:hover {
-  background: var(--cocoa);
-}
-.btn-secondary {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  color: var(--espresso);
-}
-.btn-secondary:hover {
-  background: #EDE8E0;
-}
-.btn-sm {
-  padding: 5px 10px;
-  font-size: 12px;
-}
-.btn-checkin {
-  background: var(--success-bg);
-  color: var(--success);
-  border: 1px solid rgba(58, 107, 76, 0.2);
-}
-.btn-checkin:hover {
-  background: #DDF0E3;
-}
-.btn-checked {
-  background: #DDF0E3;
-  color: var(--success);
-  border: 1px solid var(--success);
-  font-weight: 700;
-  cursor: default;
-}
-
-/* Data Table */
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  text-align: left;
-}
-.data-table th {
-  background: var(--paper);
-  padding: 12px 16px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--cocoa);
-  border-bottom: 1px solid var(--line);
-}
-.data-table td {
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--line);
-  color: var(--espresso);
-  vertical-align: middle;
-}
-.data-table tr:hover td {
-  background: #FCFAF7;
-}
-
-/* Status Badges */
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 8px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-.status-confirmed { background: var(--success-bg); color: var(--success); }
-.status-waitlist { background: var(--warning-bg); color: var(--warning); }
-.status-cancelled { background: var(--danger-bg); color: var(--danger); }
-.status-pass { background: #EAE6DF; color: var(--espresso); }
-
-.tag-injury {
-  display: inline-block;
-  background: #FFF0EB;
-  color: #B24322;
-  border: 1px solid #FAD1C2;
-  font-size: 11px;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-weight: 600;
-  margin-top: 3px;
-}
-
-/* POS Quick Sell Grid */
-.pos-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
-}
-.pos-product {
-  background: #FFF;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 20px;
-  cursor: pointer;
-  transition: all 0.2s;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.pos-product:hover {
-  border-color: var(--camel);
-  box-shadow: 0 4px 12px rgba(74, 52, 42, 0.08);
-  transform: translateY(-2px);
-}
-.pos-title { font-size: 16px; font-weight: 700; color: var(--espresso); }
-.pos-price { font-size: 22px; font-weight: 700; color: var(--cocoa); margin: 8px 0; }
-.pos-desc { font-size: 12px; color: #777; margin-bottom: 12px; }
-
-/* Modal */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(40, 25, 18, 0.5);
-  backdrop-filter: blur(2px);
-  z-index: 1000;
-  align-items: center;
-  justify-content: center;
-}
-.modal-overlay.open {
-  display: flex;
-}
-.modal-box {
-  background: #FFF;
-  border-radius: 12px;
-  width: 90%;
-  max-width: 500px;
-  padding: 24px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-}
-.modal-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 12px;
-}
-.modal-head h3 { font-size: 18px; color: var(--espresso); }
-.modal-close {
-  background: none;
-  border: none;
-  font-size: 20px;
-  cursor: pointer;
-  color: #888;
-}
-
-.toast {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  background: var(--espresso);
-  color: var(--linen);
-  padding: 12px 20px;
-  border-radius: 8px;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
-  display: none;
-  z-index: 2000;
-  font-weight: 600;
-}
-
-/* ── BLOG CMS, RICH EDITOR & SEO STUDIO STYLES ── */
-.blog-modal-box {
-  background: #FFF;
-  border-radius: 12px;
-  width: 95%;
-  max-width: 1080px;
-  max-height: 94vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 25px 60px rgba(40, 25, 18, 0.35);
-}
-@media (max-width: 640px) {
-  .blog-modal-box {
-    width: 100% !important;
-    max-height: 96vh !important;
-    border-radius: 12px 12px 0 0 !important;
-  }
-  .blog-modal-body {
-    padding: 16px !important;
-  }
-  .editor-tabs {
-    gap: 4px !important;
-  }
-  .editor-tab-btn {
-    padding: 8px 10px !important;
-    font-size: 12px !important;
-  }
-  .rich-toolbar {
-    padding: 6px 8px !important;
-  }
-  .tool-btn {
-    padding: 4px 8px !important;
-    font-size: 12px !important;
-  }
-}
-.blog-modal-header {
-  padding: 18px 24px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--paper);
-}
-.blog-modal-body {
-  padding: 24px;
-  overflow-y: auto;
-  flex: 1;
-}
-.editor-tabs {
-  display: flex;
-  gap: 12px;
-  border-bottom: 2px solid var(--line);
-  margin-bottom: 24px;
-}
-.editor-tab-btn {
-  background: none;
-  border: none;
-  padding: 10px 18px;
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--cocoa);
-  cursor: pointer;
-  border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
-}
-.editor-tab-btn.active {
-  color: var(--espresso);
-  border-bottom-color: var(--espresso);
-}
-.rich-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-bottom: none;
-  padding: 8px 12px;
-  border-radius: 6px 6px 0 0;
-}
-.tool-btn {
-  background: #FFF;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 6px 11px;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--espresso);
-  cursor: pointer;
-  transition: all 0.15s;
-}
-.tool-btn:hover {
-  background: var(--line);
-  border-color: var(--camel);
-}
-.rich-editor-area {
-  border: 1px solid var(--line);
-  border-radius: 0 0 6px 6px;
-  padding: 16px 20px;
-  min-height: 280px;
-  max-height: 440px;
-  overflow-y: auto;
-  font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--espresso);
-  background: #FFF;
-}
-.rich-editor-area:focus {
-  outline: none;
-  border-color: var(--camel);
-}
-.rich-editor-area h2 { font-family: var(--serif); font-size: 24px; margin: 20px 0 10px; }
-.rich-editor-area h3 { font-family: var(--serif); font-size: 20px; margin: 16px 0 8px; }
-.rich-editor-area blockquote {
-  border-left: 3px solid var(--espresso);
-  padding: 10px 16px;
-  margin: 16px 0;
-  font-style: italic;
-  background: rgba(215, 201, 184, 0.2);
-}
-.rich-stats-bar {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  color: var(--cocoa);
-  padding: 8px 4px 0;
-}
-
-/* SERP Google Preview */
-.serp-card {
-  background: #FFF;
-  border: 1px solid #DFE1E5;
-  border-radius: 8px;
-  padding: 18px 20px;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 1px 6px rgba(32,33,36,0.08);
-  margin-bottom: 24px;
-}
-.serp-url-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: #202124;
-  margin-bottom: 6px;
-}
-.serp-favicon {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--espresso);
-  color: #FFF;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 10px;
-  font-weight: bold;
-}
-.serp-title {
-  color: #1A0DAB;
-  font-size: 18px;
-  line-height: 1.3;
-  margin-bottom: 6px;
-  text-decoration: none;
-  display: inline-block;
-  font-weight: 400;
-}
-.serp-title:hover { text-decoration: underline; }
-.serp-snippet {
-  color: #4D5156;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-/* Social Open Graph Card */
-.og-card {
-  border: 1px solid #DFE1E5;
-  border-radius: 8px;
-  overflow: hidden;
-  background: #FFF;
-  max-width: 520px;
-  margin-bottom: 24px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-.og-img-wrap {
-  width: 100%;
-  height: 200px;
-  background: var(--khaki);
-  overflow: hidden;
-}
-.og-img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.og-info {
-  padding: 14px 16px;
-}
-.og-domain {
-  font-size: 11px;
-  text-transform: uppercase;
-  color: #70757A;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-.og-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: #202124;
-  line-height: 1.3;
-  margin-bottom: 6px;
-}
-.og-desc {
-  font-size: 12px;
-  color: #5F6368;
-  line-height: 1.4;
-}
-
-/* SEO Audit checklist */
-.seo-audit-box {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 18px 20px;
-  margin-bottom: 24px;
-}
-.seo-score-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
-}
-.seo-score-pill {
-  font-size: 13px;
-  font-weight: 700;
-  padding: 4px 14px;
-  border-radius: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.seo-score-good { background: #E6F4EA; color: #137333; }
-.seo-score-fair { background: #FEF7E0; color: #B06000; }
-.seo-score-poor { background: #FCE8E6; color: #C5221F; }
-.seo-check-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-.check-icon {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: bold;
-}
-.check-pass { background: #34A853; color: #FFF; }
-.check-warn { background: #EA4335; color: #FFF; }
-
-.char-meter {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 11px;
-  color: var(--cocoa);
-  margin-top: 4px;
-}
-.meter-bar {
-  height: 4px;
-  border-radius: 2px;
-  background: var(--line);
-  overflow: hidden;
-  flex: 1;
-  margin-inline: 10px;
-}
-.meter-fill {
-  height: 100%;
-  width: 0%;
-  transition: width 0.2s, background-color 0.2s;
-}
+  :root{--line:#D7C9B8;--ok:#2F5D3A;--okbg:#E3EDE3;--warn:#8A5A00;--warnbg:#F6EBD3;--bad:#9A2B1F;--badbg:#F5E1DD}
+  html,body{background:#F5F1EA}
+  body{font-size:15px;line-height:1.55}
+  .site::after,.site::before{display:none}
+  .site{cursor:auto!important}
+  button,input,select,textarea{font:inherit;color:inherit}
+  .hidden{display:none!important}
+  .muted{color:#7D5A44}
+  /* login */
+  .login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .login form{width:min(420px,100%);background:#FBF9F5;border:1px solid var(--line);padding:40px;display:flex;flex-direction:column;gap:18px}
+  .login img{height:26px;width:auto;align-self:flex-start}
+  /* shell */
+  .top{background:#4A342A;color:#F5F1EA;position:sticky;top:0;z-index:20}
+  .top .in{max-width:1400px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:28px;min-height:64px}
+  .top img{height:22px;width:auto}
+  .top nav{display:flex;gap:4px;flex:1}
+  .top nav button{background:none;border:0;color:#D7C9B8;padding:10px 14px;cursor:pointer;font-weight:600;font-size:14px;border-radius:2px}
+  .top nav button.on{background:#F5F1EA;color:#4A342A}
+  .top nav button .count{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#B2967D;color:#4A342A;font-size:12px}
+  .top a,.top .ghost{color:#D7C9B8;font-size:14px;text-decoration:none;background:none;border:0;cursor:pointer}
+  main.admin{max-width:1400px;margin:0 auto;padding:32px 24px 80px}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .head h1{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1.1;margin:0}
+  .btn{min-height:44px;padding:0 20px;font-size:13px}
+  .btn-o{background:transparent;color:#4A342A}
+  .btn.small{min-height:34px;padding:0 12px;font-size:12px;letter-spacing:.04em}
+  .btn.danger{background:var(--bad);border-color:var(--bad)}
+  .btn,.btn:hover{transform:none!important;border-radius:2px!important}
+  /* tables */
+  .card{background:#FBF9F5;border:1px solid var(--line)}
+  table.list{width:100%;border-collapse:collapse;font-size:14px}
+  table.list th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7D5A44;padding:12px 14px;border-bottom:1px solid var(--line);background:#F5F1EA;position:sticky;top:64px}
+  table.list td{padding:14px;border-bottom:1px solid #E8DCCB;vertical-align:top}
+  table.list tr:hover td{background:#FFFDF9}
+  .title-cell b{display:block;font-size:15px}
+  .title-cell span{font-size:12px;color:#7D5A44}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .pill.published{background:var(--okbg);color:var(--ok)}
+  .pill.scheduled{background:var(--warnbg);color:var(--warn)}
+  .pill.draft{background:#ECE6DC;color:#7D5A44}
+  .pill.new{background:var(--badbg);color:var(--bad)}
+  .actions{display:flex;gap:6px;flex-wrap:wrap}
+  .empty{padding:48px;text-align:center;color:#7D5A44}
+  /* forms */
+  .fld{display:flex;flex-direction:column;gap:6px}
+  .fld label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .fld .hint{font-size:12px;color:#7D5A44;text-transform:none;letter-spacing:0;font-weight:400}
+  .inp{height:44px;border:1px solid #B2967D;background:#fff;padding:0 12px;font-size:15px;width:100%;border-radius:2px}
+  textarea.inp{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-height:1.5}
+  .inp:focus{outline:2px solid #4A342A;outline-offset:1px}
+  .title-inp{font-family:var(--serif);font-size:30px;height:60px;font-weight:500}
+  /* editor layout */
+  .ed{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+  .ed .main{display:flex;flex-direction:column;gap:18px}
+  .ed aside{display:flex;flex-direction:column;gap:16px;position:sticky;top:84px}
+  .box{background:#FBF9F5;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
+  .box h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .radio{display:flex;flex-direction:column;gap:8px}
+  .radio label{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
+  .tb{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border:1px solid #B2967D;border-bottom:0;background:#F5F1EA;position:sticky;top:64px;z-index:5}
+  .tb button{background:#fff;border:1px solid var(--line);min-height:32px;padding:0 10px;font-size:13px;cursor:pointer;border-radius:2px}
+  .tb button:hover{border-color:#4A342A}
+  .tb .sep{width:1px;background:var(--line);margin:0 4px}
+  .rte{min-height:520px;border:1px solid #B2967D;background:#fff;padding:28px 32px;font-size:17px;line-height:1.75;outline:none}
+  .rte:focus{outline:2px solid #4A342A;outline-offset:1px}
+  .rte h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:28px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  .rte h3{font-weight:700;font-size:20px;margin:22px 0 8px}
+  .rte h4{font-weight:600;font-size:17px;color:#7D5A44;margin:18px 0 6px}
+  .rte p{margin:0 0 14px}
+  .rte blockquote{font-family:var(--serif);font-style:italic;font-size:24px;border-top:1px solid #4A342A;border-bottom:1px solid #4A342A;margin:20px 0;padding:16px 0}
+  .rte .kt{background:#FBF9F5;border:1px dashed #B2967D;padding:16px 20px;margin:16px 0}
+  .rte .tip{background:#4A342A;color:#F5F1EA;padding:16px 20px;margin:16px 0}
+  .rte .tip h5{color:#D7C9B8;margin:0 0 6px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .rte ol.steps{border-left:3px solid #B2967D;padding-left:34px}
+  .rte img{max-width:100%;height:auto}
+  .rte table{border-collapse:collapse;width:100%}
+  .rte td,.rte th{border:1px solid var(--line);padding:6px 8px}
+  .rte figure{margin:16px 0}
+  .rte figcaption{font-size:13px;color:#7D5A44}
+  .src{width:100%;min-height:520px;font:13px/1.5 ui-monospace,Consolas,monospace;border:1px solid #B2967D;padding:16px}
+  .img-prev{aspect-ratio:16/9;background:#E8DCCB;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:13px;color:#7D5A44}
+  .img-prev img{width:100%;height:100%;object-fit:cover}
+  .counter{font-size:11px;color:#7D5A44;align-self:flex-end}
+  .help{font-size:13px;color:#7D5A44;background:#F5F1EA;border:1px solid var(--line);padding:12px 14px;line-height:1.5}
+  /* leads */
+  .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px}
+  .stat{background:#FBF9F5;border:1px solid var(--line);padding:16px}
+  .stat b{display:block;font-family:var(--serif);font-size:32px;font-weight:500;line-height:1.1}
+  .stat span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7D5A44}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .filters .inp{width:auto;min-width:180px}
+  .lead-detail{font-size:13px;color:#4A342A;max-width:340px;white-space:pre-wrap}
+  .contact a{display:block;font-size:13px}
+  select.inp.status{height:34px;font-size:13px;padding:0 8px;width:auto}
+  /* toast */
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#4A342A;color:#F5F1EA;padding:12px 20px;font-size:14px;z-index:100;box-shadow:0 12px 30px rgba(0,0,0,.2)}
+  .toast.err{background:var(--bad)}
+  .err-text{color:var(--bad);font-size:14px;margin:0}
+  @media (max-width:1000px){.ed{grid-template-columns:minmax(0,1fr)}.ed aside{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav button{padding:8px}.top .in{gap:12px;flex-wrap:wrap}}
+  @media (max-width:760px){table.list thead{display:none}table.list tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}table.list td{display:block;border:0;padding:6px 14px}.rte{padding:18px}}
 </style>
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N5SB346B" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<div class="site">
 
+<!-- LOGIN -->
+<section id="login" class="login hidden">
+  <form id="login-form" autocomplete="on">
+    <img src="/assets/0368beb7-b5b1-4486-95dc-d48e299a7e05.svg" alt="ENTHALPY">
+    <div><h1 class="d3" style="margin:0">Admin login</h1><p class="sm muted" style="margin:6px 0 0">Blog posts and leads for enthalpypilatesstudio.com</p></div>
+    <div class="fld"><label for="lu">Username</label><input id="lu" class="inp" name="username" autocomplete="username" required></div>
+    <div class="fld"><label for="lp">Password</label><input id="lp" class="inp" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit">Log in</button>
+    <p id="login-err" class="err-text" role="alert"></p>
+  </form>
+</section>
 
-<!-- Header -->
-<header class="admin-header">
-  <div class="brand-group">
-    <div class="brand-name">ENTHALPY</div>
-    <span class="badge-admin">Studio Ops &amp; Admin</span>
-    <div class="desk-mode-indicator">
-      <span class="live-dot"></span>
-      <span>Front Desk Tablet View · Location 1 (Defence Colony)</span>
-    </div>
-  </div>
-  <div class="header-actions">
-    <a href="index.html" class="btn-site-link">← View Public Website</a>
-    <a href="account.html" class="btn-site-link">Member Portal</a>
-  </div>
-</header>
+<!-- APP -->
+<div id="app" class="hidden">
+  <header class="top"><div class="in">
+    <img src="/assets/667845f9-9196-422c-b265-323774e8e33f.svg" alt="ENTHALPY">
+    <nav>
+      <button data-tab="posts" class="on">Blog posts</button>
+      <button data-tab="leads">Leads <span class="count hidden" id="new-count">0</span></button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+    <a href="/blog" target="_blank" rel="noopener">View blog ↗</a>
+    <button class="ghost" id="logout">Log out</button>
+  </div></header>
 
-<!-- Navigation Tabs -->
-<nav class="admin-nav">
-  <button class="nav-tab active" onclick="switchTab('today')">
-    Today's Sessions <span class="tab-count" id="today-count">4</span>
-  </button>
-  <button class="nav-tab" onclick="switchTab('schedule')">
-    Schedule &amp; Timetable
-  </button>
-  <button class="nav-tab" onclick="switchTab('blog')">
-    Journal &amp; Blog CMS <span class="tab-count" id="blog-count">2</span>
-  </button>
-  <button class="nav-tab" onclick="switchTab('members')">
-    Member Directory
-  </button>
-  <button class="nav-tab" onclick="switchTab('pos')">
-    Front Desk POS &amp; Sales
-  </button>
-  <button class="nav-tab" onclick="switchTab('reports')">
-    Occupancy &amp; Reports
-  </button>
-  <button class="nav-tab" onclick="switchTab('settings')">
-    Studio Settings
-  </button>
-</nav>
+  <main class="admin">
+    <!-- POSTS LIST -->
+    <section id="tab-posts">
+      <div class="head"><div><span class="ey">Blog</span><h1>Blog posts</h1></div><button class="btn" id="new-post">+ New post</button></div>
+      <div class="card"><table class="list"><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Last edited</th><th></th></tr></thead><tbody id="posts-body"></tbody></table></div>
+    </section>
 
-<!-- Main Container -->
-<main class="admin-content">
-
-  <!-- Stats Banner -->
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-label">Today's Check-ins</div>
-      <div class="stat-value" id="stat-checkin">38 / 48</div>
-      <div class="stat-sub">79% checked in so far</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Occupancy Rate</div>
-      <div class="stat-value">91.6%</div>
-      <div class="stat-sub">44 seats filled of 48 total</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Active Waitlist</div>
-      <div class="stat-value">7 members</div>
-      <div class="stat-sub">Across 4 sessions</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Today's Desk Revenue</div>
-      <div class="stat-value">₹41,200</div>
-      <div class="stat-sub">12 transactions (UPI + Card)</div>
-    </div>
-  </div>
-
-  <!-- SECTION 1: TODAY'S SESSIONS -->
-  <section id="section-today" class="panel-section active">
-    <div class="table-card">
-      <div class="card-header-bar">
-        <div>
-          <div class="card-title">07:00 AM — Foundation Reformer (Room 1 · 12 Reformers)</div>
-          <div style="font-size: 12px; color: var(--cocoa); margin-top: 2px;">Instructor: Ananya Roy · Full Capacity (12/12) · 2 on waitlist</div>
-        </div>
-        <div class="card-controls">
-          <input type="text" class="search-input" placeholder="Search roster by name/phone..." onkeyup="filterRoster(this.value)">
-          <button class="btn btn-primary btn-sm" onclick="openWalkInModal()">+ Walk-in Booking</button>
-        </div>
-      </div>
-
-      <table class="data-table" id="roster-table">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Member</th>
-            <th>Phone</th>
-            <th>Pass / Plan</th>
-            <th>Notes &amp; Injuries</th>
-            <th>Status</th>
-            <th style="text-align: right;">Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>01</strong></td>
-            <td><strong>Priya Sharma</strong></td>
-            <td>+91 98450 12345</td>
-            <td><span class="status-pill status-pass">10-Class Pack (7 left)</span></td>
-            <td><span class="tag-injury">⚠️ Neck &amp; C5 tension</span></td>
-            <td><span class="status-pill status-confirmed" id="status-1">Checked in (06:52 AM)</span></td>
-            <td style="text-align: right;">
-              <button class="btn btn-sm btn-checked" id="btn-1" disabled>✓ Checked In</button>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>02</strong></td>
-            <td><strong>Rohan Mehta</strong></td>
-            <td>+91 98201 67890</td>
-            <td><span class="status-pill status-pass">Unlimited Monthly</span></td>
-            <td>None declared</td>
-            <td><span class="status-pill status-confirmed" id="status-2">Checked in (06:55 AM)</span></td>
-            <td style="text-align: right;">
-              <button class="btn btn-sm btn-checked" id="btn-2" disabled>✓ Checked In</button>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>03</strong></td>
-            <td><strong>Kavita Iyer</strong></td>
-            <td>+91 99160 55443</td>
-            <td><span class="status-pill status-pass">First-Timer Intro Offer</span></td>
-            <td><span class="tag-injury">⚠️ First time on reformer</span></td>
-            <td><span class="status-pill status-waitlist" id="status-3">Booked (Awaiting)</span></td>
-            <td style="text-align: right;">
-              <button class="btn btn-sm btn-checkin" id="btn-3" onclick="checkIn(3, 'Kavita Iyer')">Tap to Check In</button>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>04</strong></td>
-            <td><strong>Arjun Kapoor</strong></td>
-            <td>+91 97400 88219</td>
-            <td><span class="status-pill status-pass">5-Class Pack (3 left)</span></td>
-            <td><span class="tag-injury">⚠️ Lumbar disc / No twisting</span></td>
-            <td><span class="status-pill status-waitlist" id="status-4">Booked (Awaiting)</span></td>
-            <td style="text-align: right;">
-              <button class="btn btn-sm btn-checkin" id="btn-4" onclick="checkIn(4, 'Arjun Kapoor')">Tap to Check In</button>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>05</strong></td>
-            <td><strong>Sneha Rao</strong></td>
-            <td>+91 98860 11223</td>
-            <td><span class="status-pill status-pass">Core 8 Membership</span></td>
-            <td>Wrist sprain (right hand)</td>
-            <td><span class="status-pill status-confirmed" id="status-5">Checked in (06:48 AM)</span></td>
-            <td style="text-align: right;">
-              <button class="btn btn-sm btn-checked" id="btn-5" disabled>✓ Checked In</button>
-            </td>
-          </tr>
-          <tr>
-            <td><strong>06</strong></td>
-            <td><strong>Vikramaditya Sengupta</strong></td>
-            <td>+91 99001 44556</td>
-            <td><span class="status-pill status-pass">Single Drop-in</span></td>
-            <td>None</td>
-            <td><span class="status-pill status-waitlist" id="status-6">Booked (Awaiting)</span></td>
-            <td style="text-align: right;">
-              <button class="btn btn-sm btn-checkin" id="btn-6" onclick="checkIn(6, 'Vikramaditya Sengupta')">Tap to Check In</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- SECTION 2: SCHEDULE -->
-  <section id="section-schedule" class="panel-section">
-    <div class="table-card">
-      <div class="card-header-bar">
-        <div class="card-title">Weekly Schedule &amp; Reformer Allocations</div>
-        <button class="btn btn-primary btn-sm" onclick="showToast('Class creator modal ready')">+ Add Class Session</button>
-      </div>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Time</th>
-            <th>Class Name</th>
-            <th>Level</th>
-            <th>Instructor</th>
-            <th>Capacity</th>
-            <th>Waitlist</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>07:00 – 07:50</strong></td>
-            <td>Foundation Reformer</td>
-            <td>Foundation</td>
-            <td>Ananya Roy</td>
-            <td>12 / 12 (Full)</td>
-            <td>2 members</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="showToast('Roster opened')">View Roster</button></td>
-          </tr>
-          <tr>
-            <td><strong>08:15 – 09:05</strong></td>
-            <td>Reformer Flow</td>
-            <td>All Levels</td>
-            <td>Devika Menon</td>
-            <td>11 / 12 (1 open)</td>
-            <td>0</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="showToast('Roster opened')">View Roster</button></td>
-          </tr>
-          <tr>
-            <td><strong>09:30 – 10:25</strong></td>
-            <td>Dynamic Reformer</td>
-            <td>Intermediate</td>
-            <td>Kabir Oberoi</td>
-            <td>12 / 12 (Full)</td>
-            <td>3 members</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="showToast('Roster opened')">View Roster</button></td>
-          </tr>
-          <tr>
-            <td><strong>11:00 – 11:55</strong></td>
-            <td>Advanced Reformer</td>
-            <td>Advanced</td>
-            <td>Ananya Roy</td>
-            <td>9 / 12 (3 open)</td>
-            <td>0</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="showToast('Roster opened')">View Roster</button></td>
-          </tr>
-          <tr>
-            <td><strong>17:30 – 18:20</strong></td>
-            <td>Reformer Flow</td>
-            <td>All Levels</td>
-            <td>Devika Menon</td>
-            <td>12 / 12 (Full)</td>
-            <td>4 members</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="showToast('Roster opened')">View Roster</button></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- SECTION 3: MEMBERS -->
-  <section id="section-members" class="panel-section">
-    <div class="table-card">
-      <div class="card-header-bar">
-        <div class="card-title">Member Database &amp; Credit Ledgers</div>
-        <input type="text" class="search-input" placeholder="Search members by name/phone...">
-      </div>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>Member</th>
-            <th>Phone</th>
-            <th>Current Entitlement</th>
-            <th>Balance</th>
-            <th>Health Waiver</th>
-            <th>Attendance</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Aarav Sharma</strong></td>
-            <td>+91 98450 11002</td>
-            <td>Core 8 Monthly</td>
-            <td>5 credits left</td>
-            <td><span class="status-pill status-confirmed">Signed (v2.0)</span></td>
-            <td>96% (24 classes)</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="showToast('Ledger opened')">Ledger</button></td>
-          </tr>
-          <tr>
-            <td><strong>Divya Krishnan</strong></td>
-            <td>+91 99000 88771</td>
-            <td>10-Class Pack</td>
-            <td>3 credits left</td>
-            <td><span class="status-pill status-confirmed">Signed (v2.0)</span></td>
-            <td>100% (7 classes)</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="showToast('Ledger opened')">Ledger</button></td>
-          </tr>
-          <tr>
-            <td><strong>Meera Varma</strong></td>
-            <td>+91 98200 44332</td>
-            <td>Unlimited Monthly</td>
-            <td>Active (AutoPay)</td>
-            <td><span class="status-pill status-confirmed">Signed (v2.0)</span></td>
-            <td>91% (38 classes)</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="showToast('Ledger opened')">Ledger</button></td>
-          </tr>
-          <tr>
-            <td><strong>Tanvi Hegde</strong></td>
-            <td>+91 97401 22998</td>
-            <td>Intro Offer (1 class)</td>
-            <td>1 credit</td>
-            <td><span class="status-pill status-waitlist">Pending Signature</span></td>
-            <td>First visit today</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="showToast('Waiver sent to WhatsApp')">Send Waiver</button></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- SECTION 4: POS & SALES -->
-  <section id="section-pos" class="panel-section">
-    <div class="card-title" style="margin-bottom: 16px;">Quick Desk Checkout (UPI QR / Card Terminal)</div>
-    <div class="pos-grid">
-      <div class="pos-product" onclick="sellItem('Intro Offer (1 Class)', 1500)">
-        <div>
-          <div class="pos-title">First-Timer Intro Class</div>
-          <div class="pos-desc">One-time offer for new visitors. Valid 14 days.</div>
-        </div>
-        <div>
-          <div class="pos-price">₹1,500 <span style="font-size: 13px; color: #888;">incl. GST</span></div>
-          <button class="btn btn-primary btn-sm" style="width: 100%;">Charge ₹1,500</button>
-        </div>
-      </div>
-      <div class="pos-product" onclick="sellItem('Single Class Drop-in', 2200)">
-        <div>
-          <div class="pos-title">Single Class Drop-in</div>
-          <div class="pos-desc">Any 50 or 55 min reformer class. Valid 30 days.</div>
-        </div>
-        <div>
-          <div class="pos-price">₹2,200 <span style="font-size: 13px; color: #888;">incl. GST</span></div>
-          <button class="btn btn-primary btn-sm" style="width: 100%;">Charge ₹2,200</button>
-        </div>
-      </div>
-      <div class="pos-product" onclick="sellItem('5-Class Pack', 9500)">
-        <div>
-          <div class="pos-title">5-Class Pack</div>
-          <div class="pos-desc">₹1,900 / class. Valid 60 days. Sharable with partner.</div>
-        </div>
-        <div>
-          <div class="pos-price">₹9,500 <span style="font-size: 13px; color: #888;">incl. GST</span></div>
-          <button class="btn btn-primary btn-sm" style="width: 100%;">Charge ₹9,500</button>
-        </div>
-      </div>
-      <div class="pos-product" onclick="sellItem('10-Class Pack', 17000)">
-        <div>
-          <div class="pos-title">10-Class Pack</div>
-          <div class="pos-desc">₹1,700 / class. Valid 90 days. Most popular pack.</div>
-        </div>
-        <div>
-          <div class="pos-price">₹17,000 <span style="font-size: 13px; color: #888;">incl. GST</span></div>
-          <button class="btn btn-primary btn-sm" style="width: 100%;">Charge ₹17,000</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 5: REPORTS -->
-  <section id="section-reports" class="panel-section">
-    <div class="table-card">
-      <div class="card-header-bar">
-        <div class="card-title">Studio Performance &amp; Revenue Metrics</div>
-        <button class="btn btn-secondary btn-sm" onclick="showToast('Exporting GST B2C CSV...')">Export CSV (Tally/Zoho)</button>
-      </div>
-      <div style="padding: 24px;">
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
-          <div>
-            <h4 style="margin-bottom: 12px; color: var(--espresso);">Revenue by Channel (This Month)</h4>
-            <div style="margin-bottom: 8px; display: flex; justify-content: space-between;">
-              <span>Online Website &amp; UPI:</span> <strong>₹4,82,000 (68%)</strong>
+    <!-- EDITOR -->
+    <section id="tab-editor" class="hidden">
+      <div class="head"><div><a href="#" id="back-to-posts" class="sm muted">← All posts</a><h1 id="ed-heading">New post</h1></div>
+        <div class="actions"><a class="btn btn-o hidden" id="ed-view" target="_blank" rel="noopener">Preview ↗</a></div></div>
+      <form id="post-form" class="ed" novalidate>
+        <div class="main">
+          <div class="fld"><label for="f-title">Title</label><input id="f-title" class="inp title-inp" required maxlength="200" placeholder="Post title"></div>
+          <div class="fld"><label for="f-slug">Web address <span class="hint">enthalpypilatesstudio.com/blog/<b id="slug-prev">…</b></span></label><input id="f-slug" class="inp" maxlength="80" placeholder="made from the title if left empty"></div>
+          <div class="fld"><label for="f-excerpt">Summary <span class="hint">shown under the title and on the blog page</span></label><textarea id="f-excerpt" class="inp" maxlength="400" rows="2"></textarea></div>
+          <div class="fld">
+            <label>Content</label>
+            <div class="tb" id="toolbar">
+              <button type="button" data-cmd="formatBlock" data-val="P">Paragraph</button>
+              <button type="button" data-cmd="formatBlock" data-val="H2" title="Main section (numbered, in the table of contents)">H2 Section</button>
+              <button type="button" data-cmd="formatBlock" data-val="H3">H3</button>
+              <button type="button" data-cmd="formatBlock" data-val="H4">H4</button>
+              <span class="sep"></span>
+              <button type="button" data-cmd="bold"><b>B</b></button>
+              <button type="button" data-cmd="italic"><i>I</i></button>
+              <button type="button" data-cmd="link">Link</button>
+              <button type="button" data-cmd="unlink">Unlink</button>
+              <span class="sep"></span>
+              <button type="button" data-cmd="insertUnorderedList">• List</button>
+              <button type="button" data-cmd="insertOrderedList">1. List</button>
+              <button type="button" data-cmd="formatBlock" data-val="BLOCKQUOTE">Quote</button>
+              <span class="sep"></span>
+              <button type="button" data-block="kt">Key takeaways</button>
+              <button type="button" data-block="tip">Tip box</button>
+              <button type="button" data-block="steps">Steps</button>
+              <button type="button" data-block="faq">FAQ section</button>
+              <button type="button" data-cmd="image">Image</button>
+              <span class="sep"></span>
+              <button type="button" data-cmd="removeFormat">Clear format</button>
+              <button type="button" id="toggle-src">HTML</button>
             </div>
-            <div style="margin-bottom: 8px; display: flex; justify-content: space-between;">
-              <span>Front Desk POS (Card/UPI QR):</span> <strong>₹1,65,500 (23%)</strong>
-            </div>
-            <div style="margin-bottom: 8px; display: flex; justify-content: space-between;">
-              <span>AutoPay Recurring Mandates:</span> <strong>₹62,000 (9%)</strong>
-            </div>
-          </div>
-          <div>
-            <h4 style="margin-bottom: 12px; color: var(--espresso);">Capacity Utilization by Time</h4>
-            <div style="margin-bottom: 8px; display: flex; justify-content: space-between;">
-              <span>Morning Peak (07:00 – 10:30):</span> <strong>98.2%</strong>
-            </div>
-            <div style="margin-bottom: 8px; display: flex; justify-content: space-between;">
-              <span>Midday (11:00 – 16:00):</span> <strong>74.5%</strong>
-            </div>
-            <div style="margin-bottom: 8px; display: flex; justify-content: space-between;">
-              <span>Evening Peak (17:30 – 20:30):</span> <strong>96.8%</strong>
-            </div>
+            <div id="rte" class="rte" contenteditable="true" spellcheck="true"></div>
+            <textarea id="src" class="src hidden" spellcheck="false"></textarea>
+            <p class="help">Tips: paste straight from Google Docs or Word. Use <b>H2 Section</b> for main sections (they are numbered and listed in "In this article"). A section titled <b>Frequently asked questions</b> with an H3 per question turns into the FAQ automatically.</p>
           </div>
         </div>
+
+        <aside>
+          <div class="box">
+            <h3>Publish</h3>
+            <div class="radio">
+              <label><input type="radio" name="status" value="draft" checked> Save as draft (not public)</label>
+              <label><input type="radio" name="status" value="published"> Publish now</label>
+              <label><input type="radio" name="status" value="scheduled"> Schedule for later</label>
+            </div>
+            <div class="fld hidden" id="sched-box"><label for="f-when">Publish on <span class="hint">India time (IST)</span></label><input id="f-when" class="inp" type="datetime-local"></div>
+            <p class="sm muted" id="status-note" style="margin:0"></p>
+            <button class="btn" type="submit" id="save-btn">Save</button>
+            <p id="form-err" class="err-text" role="alert"></p>
+            <button class="btn btn-o small danger hidden" type="button" id="del-post" style="color:#fff">Delete post</button>
+          </div>
+          <div class="box">
+            <h3>Featured image</h3>
+            <div class="img-prev" id="img-prev">No image</div>
+            <input type="file" id="f-imgfile" accept="image/jpeg,image/png,image/webp,image/gif">
+            <div class="fld"><label for="f-imgalt">Alt text <span class="hint">describe the photo</span></label><input id="f-imgalt" class="inp" maxlength="200"></div>
+            <div class="fld"><label for="f-imgcap">Caption</label><input id="f-imgcap" class="inp" maxlength="240"></div>
+            <button type="button" class="btn btn-o small" id="rm-img">Remove image</button>
+          </div>
+          <div class="box">
+            <h3>Details</h3>
+            <div class="fld"><label for="f-cat">Category</label><input id="f-cat" class="inp" list="cat-list" maxlength="60" placeholder="e.g. The Science"><datalist id="cat-list"></datalist></div>
+            <div class="fld"><label for="f-tags">Tags <span class="hint">comma separated</span></label><input id="f-tags" class="inp" maxlength="300"></div>
+            <div class="fld"><label for="f-rt">Reading time <span class="hint">leave empty to calculate</span></label><input id="f-rt" class="inp" maxlength="30" placeholder="e.g. 6 min read"></div>
+          </div>
+          <div class="box">
+            <h3>Google (SEO)</h3>
+            <div class="fld"><label for="f-mt">SEO title</label><input id="f-mt" class="inp" maxlength="120"><span class="counter" data-for="f-mt" data-max="60"></span></div>
+            <div class="fld"><label for="f-md">Meta description</label><textarea id="f-md" class="inp" maxlength="320" rows="3"></textarea><span class="counter" data-for="f-md" data-max="160"></span></div>
+            <div class="fld"><label for="f-kw">Keywords</label><input id="f-kw" class="inp" maxlength="300"></div>
+          </div>
+        </aside>
+      </form>
+    </section>
+
+    <!-- LEADS -->
+    <section id="tab-leads" class="hidden">
+      <div class="head"><div><span class="ey">Website forms</span><h1>Leads</h1></div><a class="btn btn-o" href="/api/admin/leads.csv">Download CSV</a></div>
+      <div class="stats" id="lead-stats"></div>
+      <div class="filters">
+        <select class="inp" id="lf-type"><option value="">All forms</option><option value="waitlist">Waitlist</option><option value="contact">Contact</option><option value="newsletter">Newsletter</option></select>
+        <select class="inp" id="lf-status"><option value="">Any status</option><option value="new">New</option><option value="contacted">Contacted</option><option value="converted">Converted</option><option value="closed">Closed</option></select>
+        <input class="inp" id="lf-q" type="search" placeholder="Search name, phone, email…">
       </div>
-    </div>
-  </section>
+      <div class="card"><table class="list"><thead><tr><th>Received</th><th>Form</th><th>Name &amp; contact</th><th>Details</th><th>Status</th><th></th></tr></thead><tbody id="leads-body"></tbody></table></div>
+    </section>
 
-  <!-- SECTION 6: SETTINGS -->
-  <section id="section-settings" class="panel-section">
-    <div class="table-card" style="padding: 24px;">
-      <h3 style="margin-bottom: 16px; color: var(--espresso);">Studio Operating Policies (Enforced by Engine)</h3>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-        <div>
-          <label style="font-weight: 700; display: block; margin-bottom: 4px;">Seat-Hold Lock Duration (Minutes)</label>
-          <input type="number" class="search-input" value="10" style="width: 100%;">
-          <div style="font-size: 12px; color: #888; margin-top: 4px;">Default Redis TTL for checkout lock.</div>
-        </div>
-        <div>
-          <label style="font-weight: 700; display: block; margin-bottom: 4px;">Free Cancellation Window (Hours)</label>
-          <input type="number" class="search-input" value="12" style="width: 100%;">
-          <div style="font-size: 12px; color: #888; margin-top: 4px;">Classes cancelled &gt; 12h return credit automatically.</div>
-        </div>
-        <div>
-          <label style="font-weight: 700; display: block; margin-bottom: 4px;">Studio GSTIN Number</label>
-          <input type="text" class="search-input" value="29AABCE1234F1Z5" style="width: 100%;">
-          <div style="font-size: 12px; color: #888; margin-top: 4px;">Printed on automated tax invoices.</div>
-        </div>
-        <div>
-          <label style="font-weight: 700; display: block; margin-bottom: 4px;">Reformer Capacity (Room 1)</label>
-          <input type="number" class="search-input" value="12" style="width: 100%;">
-          <div style="font-size: 12px; color: #888; margin-top: 4px;">Maximum simultaneous confirmed bookings.</div>
-        </div>
-      </div>
-      <div style="margin-top: 24px;">
-        <button class="btn btn-primary" onclick="showToast('Settings saved successfully')">Save Settings</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION: BLOG & JOURNAL CMS -->
-  <section id="section-blog" class="panel-section">
-    <!-- Blog Stats Banner -->
-    <div class="stats-grid" style="margin-bottom: 20px;">
-      <div class="stat-card">
-        <div class="stat-label">Total Articles</div>
-        <div class="stat-value" id="stat-blog-total">2</div>
-        <div class="stat-sub">Movement &amp; Biomechanics Journal</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Live Published</div>
-        <div class="stat-value" id="stat-blog-published" style="color: #137333;">2</div>
-        <div class="stat-sub">Indexed &amp; visible on website</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Drafts in Progress</div>
-        <div class="stat-value" id="stat-blog-drafts">0</div>
-        <div class="stat-sub">Unpublished editorial work</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Average SEO Health</div>
-        <div class="stat-value" id="stat-blog-seo" style="color: #137333;">96%</div>
-        <div class="stat-sub">High Google SERP readiness</div>
-      </div>
-    </div>
-
-    <div class="table-card">
-      <div class="card-header-bar">
-        <div>
-          <div class="card-title">Editorial Management &amp; Articles Directory</div>
-          <div style="font-size: 12px; color: var(--cocoa); margin-top: 2px;">Manage published studio journal articles, rich content, focus keywords, and SERP metadata.</div>
-        </div>
-        <div class="card-controls" style="flex-wrap: wrap;">
-          <input type="text" id="blog-search-input" class="search-input" placeholder="Search articles by title, keyword..." onkeyup="filterBlogPosts(this.value)">
-          <select id="blog-category-filter" class="search-input" style="width: 170px;" onchange="filterBlogPosts()">
-            <option value="all">All Categories</option>
-            <option value="Movement Science">Movement Science</option>
-            <option value="Pilates for Men">Pilates for Men</option>
-            <option value="Pilates for Women">Pilates for Women</option>
-            <option value="Studio News">Studio News</option>
-          </select>
-          <select id="blog-status-filter" class="search-input" style="width: 130px;" onchange="filterBlogPosts()">
-            <option value="all">All Statuses</option>
-            <option value="published">Published</option>
-            <option value="draft">Drafts</option>
-          </select>
-          <button class="btn btn-primary" onclick="openBlogEditor(null)">+ New Article</button>
-        </div>
-      </div>
-
-      <div style="overflow-x: auto;">
-        <table class="data-table" id="blog-table" style="width: 100%;">
-          <thead>
-            <tr>
-              <th style="min-width: 300px;">Article &amp; URL Slug</th>
-              <th>Category</th>
-              <th>Author &amp; Read Time</th>
-              <th>SEO Health</th>
-              <th>Status</th>
-              <th>Last Updated</th>
-              <th style="text-align: right; min-width: 180px;">Actions</th>
-            </tr>
-          </thead>
-          <tbody id="blog-posts-tbody">
-            <!-- Dynamically populated -->
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- Blog Post Full Editor & SEO Modal -->
-<div class="modal-overlay" id="blog-editor-modal">
-  <div class="blog-modal-box">
-    <div class="blog-modal-header">
-      <div>
-        <h3 id="modal-editor-title" style="margin: 0; font-size: 18px; color: var(--espresso);">Edit Journal Article</h3>
-        <span id="modal-editor-sub" style="font-size: 12px; color: var(--cocoa);">Drafting for ENTHALPY Movement Journal · Defence Colony</span>
-      </div>
-      <button class="modal-close" onclick="closeBlogEditor()">&times;</button>
-    </div>
-
-    <!-- Dual Tab Bar: Content vs SEO -->
-    <div style="padding: 14px 24px 0; background: var(--paper); border-bottom: 1px solid var(--line);">
-      <div class="editor-tabs" style="margin-bottom: 0; border-bottom: none;">
-        <button type="button" class="editor-tab-btn active" id="tab-btn-content" onclick="switchEditorTab('content')">
-          1. Content &amp; Editorial Body
-        </button>
-        <button type="button" class="editor-tab-btn" id="tab-btn-seo" onclick="switchEditorTab('seo')">
-          2. SEO Optimization &amp; Social SERP
-        </button>
-      </div>
-    </div>
-
-    <div class="blog-modal-body">
-      <!-- Hidden ID and timestamps -->
-      <input type="hidden" id="edit-post-id">
-      <input type="hidden" id="edit-post-published-at">
-
-      <!-- TAB 1: CONTENT & EDITORIAL -->
-      <div id="editor-tab-content">
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-bottom: 16px;">
-          <div>
-            <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px;">Article Headline / Title *</label>
-            <input type="text" id="edit-title" class="search-input" style="width: 100%; font-size: 15px; font-weight: 600;" placeholder="e.g. Why the Reformer Uses Progressive Springs" oninput="handleTitleInput(this.value)">
-          </div>
-          <div>
-            <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px;">Category *</label>
-            <select id="edit-category" class="search-input" style="width: 100%;">
-              <option value="Movement Science">Movement Science</option>
-              <option value="Pilates for Men">Pilates for Men</option>
-              <option value="Pilates for Women">Pilates for Women</option>
-              <option value="Biomechanics &amp; Posture">Biomechanics &amp; Posture</option>
-              <option value="Studio News">Studio News</option>
-            </select>
-          </div>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 16px;">
-          <div>
-            <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px;">URL Slug (Permalink)</label>
-            <input type="text" id="edit-slug" class="search-input" style="width: 100%; font-family: monospace; font-size: 13px;" placeholder="reformer-springs-science" oninput="updateSeoAudit()">
-          </div>
-          <div>
-            <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px;">Author</label>
-            <input type="text" id="edit-author" class="search-input" style="width: 100%;" value="ENTHALPY Movement Team">
-          </div>
-          <div>
-            <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px;">Estimated Reading Time</label>
-            <input type="text" id="edit-reading-time" class="search-input" style="width: 100%;" placeholder="e.g. 5 min read">
-          </div>
-        </div>
-
-        <div style="margin-bottom: 16px;">
-          <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px;">Featured Hero Image</label>
-          <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 8px;">
-            <input type="text" id="edit-image" class="search-input" style="flex: 1;" placeholder="assets/img_hero_studio.jpg" oninput="updateImagePreview(this.value)">
-          </div>
-          <!-- Quick Image Presets -->
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px;">
-            <span style="color: var(--cocoa); align-self: center;">Quick pick:</span>
-            <button type="button" class="btn btn-sm" style="min-height: 28px; padding: 0 10px; background: var(--paper); color: var(--espresso); border-color: var(--line);" onclick="selectPresetImage('assets/img_hero_studio.jpg')">Studio Space</button>
-            <button type="button" class="btn btn-sm" style="min-height: 28px; padding: 0 10px; background: var(--paper); color: var(--espresso); border-color: var(--line);" onclick="selectPresetImage('assets/img_class_plank.jpg')">Core Plank</button>
-            <button type="button" class="btn btn-sm" style="min-height: 28px; padding: 0 10px; background: var(--paper); color: var(--espresso); border-color: var(--line);" onclick="selectPresetImage('assets/img_class_footwork.jpg')">Precision Footwork</button>
-            <button type="button" class="btn btn-sm" style="min-height: 28px; padding: 0 10px; background: var(--paper); color: var(--espresso); border-color: var(--line);" onclick="selectPresetImage('assets/img_class_reformer.jpg')">Reformer Alignment</button>
-          </div>
-        </div>
-
-        <div style="margin-bottom: 16px;">
-          <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px;">Excerpt / Meta Summary (1-2 sentences)</label>
-          <textarea id="edit-excerpt" class="search-input" style="width: 100%; height: 60px; resize: vertical;" placeholder="A brief summary shown in article cards and search snippet..." oninput="handleExcerptInput(this.value)"></textarea>
-        </div>
-
-        <!-- WYSIWYG RICH TEXT EDITOR -->
-        <div style="margin-bottom: 12px;">
-          <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px;">Article Body Content *</label>
-          
-          <div class="rich-toolbar">
-            <button type="button" class="tool-btn" onclick="execFormat('bold')" title="Bold (Ctrl+B)"><b>B</b></button>
-            <button type="button" class="tool-btn" onclick="execFormat('italic')" title="Italic (Ctrl+I)"><i>I</i></button>
-            <button type="button" class="tool-btn" onclick="execFormat('underline')" title="Underline"><u>U</u></button>
-            <span style="border-left: 1px solid var(--line); margin: 0 4px;"></span>
-            <button type="button" class="tool-btn" onclick="execFormat('formatBlock', '<h2>')" title="Heading 2">H2</button>
-            <button type="button" class="tool-btn" onclick="execFormat('formatBlock', '<h3>')" title="Heading 3">H3</button>
-            <button type="button" class="tool-btn" onclick="execFormat('formatBlock', '<p>')" title="Paragraph">¶</button>
-            <span style="border-left: 1px solid var(--line); margin: 0 4px;"></span>
-            <button type="button" class="tool-btn" onclick="execFormat('formatBlock', '<blockquote>')" title="Quote">“ ”</button>
-            <button type="button" class="tool-btn" onclick="execFormat('insertUnorderedList')" title="Bullet List">• List</button>
-            <button type="button" class="tool-btn" onclick="execFormat('insertOrderedList')" title="Numbered List">1. List</button>
-            <button type="button" class="tool-btn" onclick="insertLinkPrompt()" title="Insert Link">🔗 Link</button>
-            <button type="button" class="tool-btn" onclick="execFormat('insertHorizontalRule')" title="Divider">— HR</button>
-            <button type="button" class="tool-btn" onclick="execFormat('removeFormat')" title="Clear formatting" style="color: #999;">✕ Clear</button>
-          </div>
-
-          <div id="edit-content-editor" class="rich-editor-area" contenteditable="true" oninput="handleContentInput()"></div>
-
-          <div class="rich-stats-bar">
-            <span>Words: <b id="stat-words">0</b> &middot; Characters: <b id="stat-chars">0</b></span>
-            <span>Est. Reading Time: <b id="stat-calc-time">1 min read</b></span>
-          </div>
-        </div>
-      </div>
-
-      <!-- TAB 2: SEO MANAGEMENT & SOCIAL SHARING -->
-      <div id="editor-tab-seo" style="display: none;">
-        <!-- Focus Keyword & Health Audit Banner -->
-        <div class="seo-audit-box">
-          <div class="seo-score-banner">
-            <div>
-              <div style="font-weight: 700; font-size: 15px; color: var(--espresso);">SEO Optimization Score</div>
-              <div style="font-size: 12px; color: var(--cocoa);">Real-time audit against Google search ranking factors</div>
-            </div>
-            <div id="seo-score-badge" class="seo-score-pill seo-score-good">
-              <span id="seo-score-val">95%</span> &middot; <span id="seo-score-label">Optimal</span>
-            </div>
-          </div>
-
-          <div style="margin-bottom: 14px;">
-            <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px;">Focus Keyword / Search Query *</label>
-            <input type="text" id="edit-seo-keyword" class="search-input" style="width: 100%; max-width: 440px;" placeholder="e.g. reformer pilates defence colony" oninput="updateSeoAudit()">
-            <div style="font-size: 12px; color: var(--cocoa); margin-top: 4px;">The primary phrase potential members will search on Google.</div>
-          </div>
-
-          <!-- Audit Checklist -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
-            <div class="seo-check-item">
-              <span class="check-icon check-pass" id="chk-title">✓</span>
-              <span>Keyword in Meta Title</span>
-            </div>
-            <div class="seo-check-item">
-              <span class="check-icon check-pass" id="chk-desc">✓</span>
-              <span>Keyword in Meta Description</span>
-            </div>
-            <div class="seo-check-item">
-              <span class="check-icon check-pass" id="chk-slug">✓</span>
-              <span>Keyword in URL Permalink</span>
-            </div>
-            <div class="seo-check-item">
-              <span class="check-icon check-pass" id="chk-content">✓</span>
-              <span>Keyword in Article Body Content</span>
-            </div>
-            <div class="seo-check-item">
-              <span class="check-icon check-pass" id="chk-length">✓</span>
-              <span>Article Depth (at least 300 words)</span>
-            </div>
-            <div class="seo-check-item">
-              <span class="check-icon check-pass" id="chk-canonical">✓</span>
-              <span>Canonical Link Configured</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Google SERP Live Simulation Card -->
-        <div style="margin-bottom: 24px;">
-          <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 8px;">Google Search Results Snippet (Live SERP Preview)</label>
-          <div class="serp-card">
-            <div class="serp-url-row">
-              <span class="serp-favicon">E</span>
-              <div>
-                <span>enthalpypilatesstudio.com</span>
-                <span style="color: #5F6368;"> &rsaquo; journal &rsaquo; <span id="serp-preview-slug">reformer-springs</span></span>
-              </div>
-            </div>
-            <a href="javascript:void(0)" class="serp-title" id="serp-preview-title">Why Reformer Pilates Uses Progressive Springs | ENTHALPY</a>
-            <div class="serp-snippet" id="serp-preview-desc">Discover the biomechanical science of spring resistance in Reformer Pilates. Learn why springs decompress the spine and sculpt deep core strength...</div>
-          </div>
-        </div>
-
-        <!-- Meta Title Input & Live Character Meter -->
-        <div style="margin-bottom: 18px;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline;">
-            <label style="font-weight: 700; font-size: 13px;">Meta Title (SEO Title)</label>
-            <span style="font-size: 12px; color: var(--cocoa);"><span id="title-char-count">0</span> / 60 chars</span>
-          </div>
-          <input type="text" id="edit-seo-title" class="search-input" style="width: 100%; margin-top: 4px;" placeholder="Catchy, keyword-optimized title for search engines" oninput="handleSeoTitleInput(this.value)">
-          <div class="char-meter">
-            <span style="font-size: 11px;">Recommended: 50 – 60 chars</span>
-            <div class="meter-bar"><div class="meter-fill" id="title-meter-fill"></div></div>
-            <span id="title-meter-status" style="font-weight: 600;">Good</span>
-          </div>
-        </div>
-
-        <!-- Meta Description Input & Live Character Meter -->
-        <div style="margin-bottom: 24px;">
-          <div style="display: flex; justify-content: space-between; align-items: baseline;">
-            <label style="font-weight: 700; font-size: 13px;">Meta Description</label>
-            <span style="font-size: 12px; color: var(--cocoa);"><span id="desc-char-count">0</span> / 160 chars</span>
-          </div>
-          <textarea id="edit-seo-desc" class="search-input" style="width: 100%; height: 70px; resize: vertical; margin-top: 4px;" placeholder="The 1-2 sentence pitch shown in Google search results beneath your headline..." oninput="handleSeoDescInput(this.value)"></textarea>
-          <div class="char-meter">
-            <span style="font-size: 11px;">Recommended: 120 – 160 chars</span>
-            <div class="meter-bar"><div class="meter-fill" id="desc-meter-fill"></div></div>
-            <span id="desc-meter-status" style="font-weight: 600;">Good</span>
-          </div>
-        </div>
-
-        <!-- Social Media Open Graph (OG) Card Preview -->
-        <div style="margin-bottom: 24px;">
-          <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 8px;">Social Sharing Card Preview (WhatsApp, LinkedIn, Twitter/X)</label>
-          <div class="og-card">
-            <div class="og-img-wrap">
-              <img id="og-preview-img" src="assets/img_hero_studio.jpg" alt="Social card preview">
-            </div>
-            <div class="og-info">
-              <div class="og-domain">ENTHALPYPILATESSTUDIO.COM</div>
-              <div class="og-title" id="og-preview-title">Why Reformer Pilates Uses Progressive Springs</div>
-              <div class="og-desc" id="og-preview-desc">The physics of spring tension vs gym weights: spine decompression and deep core muscle recruitment.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Technical SEO: Canonical & Robots -->
-        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px; background: var(--paper); padding: 16px; border: 1px solid var(--line); border-radius: 6px;">
-          <div>
-            <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px;">Canonical URL</label>
-            <input type="url" id="edit-seo-canonical" class="search-input" style="width: 100%; font-size: 12px;" placeholder="https://enthalpypilatesstudio.com/journal/...">
-          </div>
-          <div>
-            <label style="display: block; font-weight: 700; font-size: 13px; margin-bottom: 4px;">Search Indexing (Robots)</label>
-            <select id="edit-seo-robots" class="search-input" style="width: 100%;">
-              <option value="index, follow">index, follow (Standard)</option>
-              <option value="noindex, follow">noindex, follow</option>
-              <option value="noindex, nofollow">noindex, nofollow</option>
-            </select>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modal Footer Controls -->
-    <div style="padding: 16px 24px; background: var(--paper); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-      <div style="display: flex; gap: 12px; align-items: center;">
-        <label style="font-weight: 700; font-size: 13px;">Status:</label>
-        <select id="edit-post-status" class="search-input" style="width: 130px;">
-          <option value="published">Published</option>
-          <option value="draft">Draft</option>
-        </select>
-        <button type="button" id="btn-delete-post" class="btn btn-sm" style="background: transparent; color: #C5221F; border-color: #C5221F; display: none;" onclick="deleteCurrentPost()">Delete Article</button>
-      </div>
-
-      <div style="display: flex; gap: 10px;">
-        <button type="button" class="btn btn-sm" style="background: var(--paper); color: var(--espresso); border-color: var(--line);" onclick="closeBlogEditor()">Cancel</button>
-        <button type="button" class="btn btn-sm" style="background: var(--paper); color: var(--espresso); border-color: var(--line);" onclick="saveBlogPost('draft')">Save as Draft</button>
-        <button type="button" class="btn btn-sm btn-primary" onclick="saveBlogPost('published')">Publish / Save Article</button>
-      </div>
-    </div>
-  </div>
+    <!-- SETTINGS -->
+    <section id="tab-settings" class="hidden">
+      <div class="head"><div><span class="ey">Account</span><h1>Settings</h1></div></div>
+      <form id="pw-form" class="box" style="max-width:460px">
+        <h3>Change password</h3>
+        <div class="fld"><label for="pw-cur">Current password</label><input id="pw-cur" class="inp" type="password" autocomplete="current-password" required></div>
+        <div class="fld"><label for="pw-new">New password <span class="hint">at least 10 characters</span></label><input id="pw-new" class="inp" type="password" autocomplete="new-password" minlength="10" required></div>
+        <div class="fld"><label for="pw-new2">Repeat new password</label><input id="pw-new2" class="inp" type="password" autocomplete="new-password" minlength="10" required></div>
+        <button class="btn" type="submit">Change password</button>
+        <p id="pw-msg" class="sm" style="margin:0"></p>
+      </form>
+    </section>
+  </main>
 </div>
-
-<!-- Walk-in Modal -->
-<div class="modal-overlay" id="walkin-modal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3>Walk-In Booking &amp; Check-In</h3>
-      <button class="modal-close" onclick="closeWalkInModal()">&times;</button>
-    </div>
-    <div style="margin-bottom: 12px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 4px;">Member Name</label>
-      <input type="text" id="modal-name" class="search-input" style="width: 100%;" placeholder="e.g. Siddharth Rao">
-    </div>
-    <div style="margin-bottom: 12px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 4px;">Phone Number (for OTP &amp; Invoice)</label>
-      <input type="tel" id="modal-phone" class="search-input" style="width: 100%;" placeholder="+91 98...">
-    </div>
-    <div style="margin-bottom: 16px;">
-      <label style="display: block; font-weight: 600; margin-bottom: 4px;">Pass Type</label>
-      <select class="search-input" style="width: 100%;">
-        <option>Single Class Drop-in (₹2,200)</option>
-        <option>First-Timer Intro Offer (₹1,500)</option>
-        <option>Use Existing Pack Balance</option>
-      </select>
-    </div>
-    <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="confirmWalkIn()">Confirm Booking &amp; Mark Checked In</button>
-  </div>
 </div>
-
-<!-- Toast -->
-<div class="toast" id="toast-msg"></div>
 
 <script>
-function switchTab(tabKey) {
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.panel-section').forEach(s => s.classList.remove('active'));
+(function () {
+  'use strict';
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var escH = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var state = { posts: [], leads: [], editing: null, image: '' };
 
-  event.currentTarget.classList.add('active');
-  const target = document.getElementById('section-' + tabKey);
-  if (target) target.classList.add('active');
-}
-
-async function checkIn(id, name) {
-  const btn = document.getElementById('btn-' + id);
-  const status = document.getElementById('status-' + id);
-  const now = new Date();
-  const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-  btn.className = 'btn btn-sm btn-checked';
-  btn.innerText = '✓ Checked In';
-  btn.disabled = true;
-
-  if (status) {
-    status.className = 'status-pill status-confirmed';
-    status.innerText = 'Checked in (' + timeStr + ')';
-  }
-
-  showToast(name + ' checked in at ' + timeStr);
-  updateCheckinStat();
-
-  try {
-    await fetch('/api/admin/checkin', {
-      method: 'POST',
+  // ── API ──
+  function api(method, url, body) {
+    return fetch(url, {
+      method: method,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ bookingId: id })
+      credentials: 'same-origin',
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (r.status === 401 && url !== '/api/admin/login') { showLogin(); throw new Error('Please log in again.'); }
+        if (!r.ok) throw new Error(data.error || 'Something went wrong.');
+        return data;
+      });
     });
-  } catch (err) {
-    console.log('Server sync status:', err.message);
   }
-}
-
-function updateCheckinStat() {
-  const stat = document.getElementById('stat-checkin');
-  if (stat) {
-    const checked = document.querySelectorAll('.btn-checked').length;
-    stat.innerText = (35 + checked) + ' / 48';
+  function toast(msg, err) {
+    var t = document.createElement('div');
+    t.className = 'toast' + (err ? ' err' : '');
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 3200);
   }
-}
 
-function openWalkInModal() {
-  document.getElementById('walkin-modal').classList.add('open');
-}
-function closeWalkInModal() {
-  document.getElementById('walkin-modal').classList.remove('open');
-}
+  // ── India time helpers (schedule is always entered in IST) ──
+  var fmt = function (iso) {
+    if (!iso) return '';
+    return new Date(iso).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  };
+  function toIstInput(iso) {
+    var d = new Date(new Date(iso).getTime() + 330 * 60000);
+    return d.toISOString().slice(0, 16);
+  }
+  var fromIstInput = function (v) { return v ? new Date(v + ':00+05:30').toISOString() : ''; };
 
-async function confirmWalkIn() {
-  const name = document.getElementById('modal-name').value || 'Walk-in Member';
-  const phone = document.getElementById('modal-phone').value || '+91 99999 00000';
-  closeWalkInModal();
-  showToast(name + ' added to roster & checked in!');
-
-  try {
-    await fetch('/api/bookings', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        memberName: name,
-        memberPhone: phone,
-        passName: 'Walk-In Drop-in',
-        paymentMethod: 'Front Desk POS'
-      })
-    });
-  } catch (e) {}
-}
-
-function sellItem(itemName, price) {
-  showToast('POS: Generated UPI QR & Card Terminal intent for ' + itemName + ' (₹' + price.toLocaleString('en-IN') + ')');
-}
-
-function showToast(msg) {
-  const t = document.getElementById('toast-msg');
-  t.innerText = msg;
-  t.style.display = 'block';
-  setTimeout(() => { t.style.display = 'none'; }, 3500);
-}
-
-function filterRoster(query) {
-  const q = query.toLowerCase();
-  const rows = document.querySelectorAll('#roster-table tbody tr');
-  rows.forEach(r => {
-    const text = r.innerText.toLowerCase();
-    r.style.display = text.includes(q) ? '' : 'none';
+  // ── Auth ──
+  function showLogin() { $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); $('#lu').focus(); }
+  function showApp() { $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); loadPosts(); loadLeads(); }
+  $('#login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('#login-err').textContent = '';
+    api('POST', '/api/admin/login', { username: $('#lu').value, password: $('#lp').value })
+      .then(function () { $('#lp').value = ''; showApp(); })
+      .catch(function (err) { $('#login-err').textContent = err.message; });
   });
-}
+  $('#logout').addEventListener('click', function () { api('POST', '/api/admin/logout').then(showLogin, showLogin); });
 
-/* ─────────────────────────────────────────────────────────────
-   BLOG & JOURNAL CMS + SEO MANAGEMENT JAVASCRIPT CONTROLLER
-   ───────────────────────────────────────────────────────────── */
-
-let adminBlogPosts = [];
-
-async function loadBlogPosts() {
-  try {
-    const res = await fetch('/api/posts?status=all');
-    if (res.ok) {
-      adminBlogPosts = await res.json();
-    } else {
-      console.warn('API fetch failed, loading default posts');
-      adminBlogPosts = getDefaultPostsCache();
-    }
-  } catch (err) {
-    console.warn('API error, using default posts:', err.message);
-    adminBlogPosts = getDefaultPostsCache();
+  // ── Tabs ──
+  function tab(name) {
+    ['posts', 'editor', 'leads', 'settings'].forEach(function (t) { $('#tab-' + t).classList.toggle('hidden', t !== name); });
+    $$('.top nav button').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name || (name === 'editor' && b.dataset.tab === 'posts')); });
+    window.scrollTo(0, 0);
   }
-
-  updateBlogStats();
-  renderBlogTable(adminBlogPosts);
-}
-
-function getDefaultPostsCache() {
-  return [
-    {
-      id: "post-1",
-      slug: "why-the-reformer-uses-springs",
-      title: "Why the Reformer Uses Progressive Springs Instead of Weights",
-      category: "Movement Science",
-      author: "ENTHALPY Movement Team",
-      readingTime: "6 min read",
-      featuredImage: "assets/img_hero_studio.jpg",
-      excerpt: "Unlike free weights where resistance is static or momentum-driven, reformer springs provide progressive tension that resists you most at the end of a movement.",
-      content: "<h2>The Physics of Progressive Resistance</h2><p>In traditional weightlifting, the resistance is fixed by gravity. Once momentum takes over, the load on stabilizing muscles often drops. Reformer spring mechanics follow Hooke's Law: resistance increases proportionally as carriage travels outward.</p><p>This requires continuous muscular recruitment through full range, building long, lean muscle fiber and joint stability without compressive disc strain.</p>",
-      status: "published",
-      publishedAt: new Date(Date.now() - 604800000).toISOString(),
-      updatedAt: new Date(Date.now() - 86400000).toISOString(),
-      seo: {
-        metaTitle: "Why Reformer Pilates Uses Springs Not Weights | ENTHALPY",
-        metaDescription: "Discover the biomechanical science of progressive spring resistance in Reformer Pilates. Learn why springs decompress the spine and sculpt deep core strength.",
-        focusKeyword: "reformer springs",
-        canonicalUrl: "https://enthalpypilatesstudio.com/journal/why-the-reformer-uses-springs",
-        ogTitle: "Why the Reformer Uses Progressive Springs | ENTHALPY",
-        ogDescription: "The physics of spring tension vs gym weights: spine decompression and deep core muscle recruitment.",
-        ogImage: "assets/img_hero_studio.jpg",
-        robots: "index, follow"
-      }
-    },
-    {
-      id: "post-2",
-      slug: "pilates-for-men-strength-mobility",
-      title: "Pilates for Men: The Deep Core Strength Traditional Gym Training Misses",
-      category: "Pilates for Men",
-      author: "ENTHALPY Biomechanics Team",
-      readingTime: "5 min read",
-      featuredImage: "assets/img_class_plank.jpg",
-      excerpt: "Heavy bench presses and squats build outer prime movers, but often neglect rotator cuffs, transverse abdominis, and hip capsules. Reformer Pilates bridges the strength-mobility gap.",
-      content: "<h2>Beyond Surface Muscles: The Stabilizer Deficit</h2><p>Most male fitness regimens prioritize mirror muscles: chest, lats, and quads. However, when the deep stabilizers remain undertrained, the nervous system restricts power output to protect compromised joints.</p><p>Reformer Pilates acts as an immediate diagnostic tool. Asymmetries and micro-instabilities cannot be hidden behind momentum.</p>",
-      status: "published",
-      publishedAt: new Date(Date.now() - 432000000).toISOString(),
-      updatedAt: new Date(Date.now() - 43200000).toISOString(),
-      seo: {
-        metaTitle: "Reformer Pilates for Men: Core Strength & Mobility | ENTHALPY",
-        metaDescription: "Explore why top male athletes and professionals in Delhi use Reformer Pilates for rotational power, spine decompression, and injury resilience.",
-        focusKeyword: "pilates for men",
-        canonicalUrl: "https://enthalpypilatesstudio.com/journal/pilates-for-men-strength-mobility",
-        ogTitle: "Pilates for Men: Core Strength & Athletic Mobility",
-        ogDescription: "Target the deep stabilizers that heavy gym lifting misses with Reformer Pilates in Defence Colony.",
-        ogImage: "assets/img_class_plank.jpg",
-        robots: "index, follow"
-      }
-    }
-  ];
-}
-
-function updateBlogStats() {
-  const total = adminBlogPosts.length;
-  const published = adminBlogPosts.filter(p => p.status === 'published').length;
-  const drafts = total - published;
-
-  document.getElementById('stat-blog-total').innerText = total;
-  document.getElementById('stat-blog-published').innerText = published;
-  document.getElementById('stat-blog-drafts').innerText = drafts;
-  document.getElementById('blog-count').innerText = total;
-
-  // Calculate average SEO score
-  let scoreSum = 0;
-  adminBlogPosts.forEach(p => {
-    scoreSum += calcPostSeoScore(p);
+  $$('.top nav button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.dataset.tab === 'posts') loadPosts();
+      if (b.dataset.tab === 'leads') loadLeads();
+      tab(b.dataset.tab);
+    });
   });
-  const avg = total > 0 ? Math.round(scoreSum / total) : 95;
-  document.getElementById('stat-blog-seo').innerText = avg + '%';
-}
 
-function calcPostSeoScore(p) {
-  let score = 50;
-  const kw = (p.seo?.focusKeyword || '').toLowerCase().trim();
-  const title = (p.title || '').toLowerCase();
-  const desc = (p.seo?.metaDescription || p.excerpt || '').toLowerCase();
-  const slug = (p.slug || '').toLowerCase();
-  const content = (p.content || '').toLowerCase();
-
-  if (kw) {
-    if (title.includes(kw)) score += 10;
-    if (desc.includes(kw)) score += 10;
-    if (slug.includes(kw)) score += 10;
-    if (content.includes(kw)) score += 10;
-  } else {
-    score += 20;
+  // ── Posts list ──
+  function statusPill(p) {
+    if (p.status === 'published') return '<span class="pill published">Published</span>';
+    if (p.status === 'scheduled') return p.live
+      ? '<span class="pill published">Published (scheduled ' + escH(fmt(p.publishAt)) + ')</span>'
+      : '<span class="pill scheduled">Scheduled · ' + escH(fmt(p.publishAt)) + '</span>';
+    return '<span class="pill draft">Draft</span>';
   }
-  if ((p.content || '').split(/\s+/).length >= 100) score += 10;
-  return Math.min(100, score);
-}
-
-function renderBlogTable(posts) {
-  const tbody = document.getElementById('blog-posts-tbody');
-  if (!tbody) return;
-
-  if (posts.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding: 32px; color: var(--cocoa);">No articles found matching filters. Click <b>+ New Article</b> to draft one.</td></tr>';
-    return;
+  function loadPosts() {
+    return api('GET', '/api/admin/posts').then(function (posts) {
+      state.posts = posts;
+      $('#cat-list').innerHTML = Array.from(new Set(posts.map(function (p) { return p.category; }).filter(Boolean))).map(function (c) { return '<option value="' + escH(c) + '">'; }).join('');
+      $('#posts-body').innerHTML = posts.length ? posts.map(function (p) {
+        return '<tr><td class="title-cell"><b>' + escH(p.title) + '</b><span>/blog/' + escH(p.slug) + '</span></td>' +
+          '<td>' + escH(p.category || '') + '</td><td>' + statusPill(p) + '</td><td class="sm muted">' + escH(fmt(p.updatedAt)) + '</td>' +
+          '<td><div class="actions"><button class="btn small" data-edit="' + p.id + '">Edit</button>' +
+          '<a class="btn btn-o small" href="' + escH(p.url) + '" target="_blank" rel="noopener">' + (p.live ? 'View' : 'Preview') + '</a></div></td></tr>';
+      }).join('') : '<tr><td colspan="5" class="empty">No posts yet. Click "New post" to write your first one.</td></tr>';
+    }).catch(function (err) { toast(err.message, true); });
   }
+  $('#posts-body').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-edit]');
+    if (b) openEditor(state.posts.find(function (p) { return p.id === b.dataset.edit; }));
+  });
+  $('#new-post').addEventListener('click', function () { openEditor(null); });
+  $('#back-to-posts').addEventListener('click', function (e) { e.preventDefault(); loadPosts(); tab('posts'); });
 
-  tbody.innerHTML = posts.map(p => {
-    const seoScore = calcPostSeoScore(p);
-    const scoreClass = seoScore >= 80 ? 'seo-score-good' : (seoScore >= 60 ? 'seo-score-fair' : 'seo-score-poor');
-    const scoreLabel = seoScore >= 80 ? 'Optimal' : (seoScore >= 60 ? 'Fair' : 'Needs Work');
-    const isPub = p.status === 'published';
-    const updated = p.updatedAt ? new Date(p.updatedAt).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }) : 'Recently';
+  // ── Editor ──
+  var rte = $('#rte'), src = $('#src');
+  var slugify = function (s) { return String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80); };
 
-    return `
-      <tr>
-        <td>
-          <div style="display: flex; gap: 14px; align-items: center;">
-            <img src="${p.featuredImage || 'assets/img_hero_studio.jpg'}" style="width: 52px; height: 38px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); flex-shrink: 0;">
-            <div>
-              <div style="font-weight: 700; color: var(--espresso); font-size: 14px; max-width: 320px; line-height: 1.3;">${p.title}</div>
-              <div style="font-family: monospace; font-size: 11px; color: var(--camel); margin-top: 2px;">/journal/${p.slug}</div>
-            </div>
-          </div>
-        </td>
-        <td><span style="font-size: 12px; font-weight: 600; color: var(--cocoa);">${p.category || 'Movement Science'}</span></td>
-        <td>
-          <div style="font-size: 13px; font-weight: 600;">${p.author || 'ENTHALPY Team'}</div>
-          <div style="font-size: 11px; color: var(--cocoa);">${p.readingTime || '5 min read'}</div>
-        </td>
-        <td>
-          <span class="seo-score-pill ${scoreClass}" style="font-size: 11px; padding: 2px 10px;">
-            ${seoScore}% · ${scoreLabel}
-          </span>
-        </td>
-        <td>
-          <span class="status-pill ${isPub ? 'status-confirmed' : 'status-hold'}" style="cursor: pointer;" onclick="toggleBlogStatus('${p.id}')" title="Click to toggle status">
-            ${isPub ? '● Published' : '○ Draft'}
-          </span>
-        </td>
-        <td style="font-size: 12px; color: var(--cocoa);">${updated}</td>
-        <td style="text-align: right;">
-          <div style="display: inline-flex; gap: 6px;">
-            <button class="btn btn-sm" style="padding: 0 10px; min-height: 32px; font-size: 11px;" onclick="openBlogEditor('${p.id}')">Edit</button>
-            <a href="article.html?slug=${p.slug}" target="_blank" class="btn btn-sm" style="padding: 0 10px; min-height: 32px; font-size: 11px; background: transparent; color: var(--espresso); border-color: var(--line);" title="Preview live article">View</a>
-            <button class="btn btn-sm" style="padding: 0 8px; min-height: 32px; font-size: 11px; background: transparent; color: #C5221F; border-color: var(--line);" onclick="deleteBlogPost('${p.id}')" title="Delete">✕</button>
-          </div>
-        </td>
-      </tr>
-    `;
-  }).join('');
-}
-
-function filterBlogPosts() {
-  const q = (document.getElementById('blog-search-input')?.value || '').toLowerCase();
-  const cat = document.getElementById('blog-category-filter')?.value || 'all';
-  const status = document.getElementById('blog-status-filter')?.value || 'all';
-
-  let filtered = [...adminBlogPosts];
-  if (q) {
-    filtered = filtered.filter(p =>
-      (p.title || '').toLowerCase().includes(q) ||
-      (p.slug || '').toLowerCase().includes(q) ||
-      (p.seo?.focusKeyword || '').toLowerCase().includes(q) ||
-      (p.excerpt || '').toLowerCase().includes(q)
-    );
+  function setImage(url) {
+    state.image = url || '';
+    $('#img-prev').innerHTML = url ? '<img src="' + escH(url) + '" alt="">' : 'No image';
   }
-  if (cat !== 'all') {
-    filtered = filtered.filter(p => (p.category || '').toLowerCase() === cat.toLowerCase());
+  function updateStatusUi() {
+    var s = $('input[name="status"]:checked').value;
+    $('#sched-box').classList.toggle('hidden', s !== 'scheduled');
+    $('#save-btn').textContent = s === 'published' ? 'Publish' : s === 'scheduled' ? 'Schedule' : 'Save draft';
+    var p = state.editing;
+    $('#status-note').textContent = p ? (p.live ? 'This post is live on the website.' : p.status === 'scheduled' ? 'Goes live automatically at the scheduled time.' : 'Not visible on the website yet.') : '';
   }
-  if (status !== 'all') {
-    filtered = filtered.filter(p => p.status === status);
+  $$('input[name="status"]').forEach(function (r) { r.addEventListener('change', updateStatusUi); });
+
+  function openEditor(p) {
+    state.editing = p || null;
+    $('#post-form').reset();
+    $('#form-err').textContent = '';
+    $('#ed-heading').textContent = p ? 'Edit post' : 'New post';
+    $('#f-title').value = p ? p.title : '';
+    $('#f-slug').value = p ? p.slug : '';
+    $('#f-excerpt').value = p ? p.excerpt || '' : '';
+    rte.innerHTML = p ? p.content || '' : '<p></p>';
+    src.value = rte.innerHTML;
+    showRte();
+    $('#f-imgalt').value = p ? p.featuredImageAlt || '' : '';
+    $('#f-imgcap').value = p ? p.featuredImageCaption || '' : '';
+    setImage(p ? p.featuredImage : '');
+    $('#f-cat').value = p ? p.category || '' : '';
+    $('#f-tags').value = p ? (p.tags || []).join(', ') : '';
+    $('#f-rt').value = p ? p.readingTime || '' : '';
+    $('#f-mt').value = p && p.seo ? p.seo.metaTitle || '' : '';
+    $('#f-md').value = p && p.seo ? p.seo.metaDescription || '' : '';
+    $('#f-kw').value = p && p.seo ? p.seo.keywords || '' : '';
+    var st = p ? p.status : 'draft';
+    $('input[name="status"][value="' + st + '"]').checked = true;
+    $('#f-when').value = p && p.publishAt ? toIstInput(p.publishAt) : '';
+    $('#del-post').classList.toggle('hidden', !p);
+    var view = $('#ed-view');
+    view.classList.toggle('hidden', !p);
+    if (p) { view.href = p.url; view.textContent = p.live ? 'View live ↗' : 'Preview ↗'; }
+    updateStatusUi(); updateSlugPreview(); updateCounters();
+    tab('editor');
+    if (!p) $('#f-title').focus();
   }
-
-  renderBlogTable(filtered);
-}
-
-function openBlogEditor(postId) {
-  const modal = document.getElementById('blog-editor-modal');
-  const modalTitle = document.getElementById('modal-editor-title');
-  const btnDelete = document.getElementById('btn-delete-post');
-
-  switchEditorTab('content');
-
-  if (postId) {
-    const post = adminBlogPosts.find(p => p.id === postId || p.slug === postId);
-    if (!post) return;
-
-    modalTitle.innerText = 'Edit Journal Article';
-    document.getElementById('modal-editor-sub').innerText = `Editing: ${post.title}`;
-    document.getElementById('edit-post-id').value = post.id;
-    document.getElementById('edit-post-published-at').value = post.publishedAt || '';
-    document.getElementById('edit-title').value = post.title || '';
-    document.getElementById('edit-slug').value = post.slug || '';
-    document.getElementById('edit-category').value = post.category || 'Movement Science';
-    document.getElementById('edit-author').value = post.author || 'ENTHALPY Movement Team';
-    document.getElementById('edit-reading-time').value = post.readingTime || '5 min read';
-    document.getElementById('edit-image').value = post.featuredImage || 'assets/img_hero_studio.jpg';
-    document.getElementById('edit-excerpt').value = post.excerpt || '';
-    document.getElementById('edit-content-editor').innerHTML = post.content || '';
-    document.getElementById('edit-post-status').value = post.status || 'published';
-
-    // SEO Tab fields
-    document.getElementById('edit-seo-keyword').value = post.seo?.focusKeyword || '';
-    document.getElementById('edit-seo-title').value = post.seo?.metaTitle || '';
-    document.getElementById('edit-seo-desc').value = post.seo?.metaDescription || '';
-    document.getElementById('edit-seo-canonical').value = post.seo?.canonicalUrl || '';
-    document.getElementById('edit-seo-robots').value = post.seo?.robots || 'index, follow';
-
-    btnDelete.style.display = 'inline-block';
-  } else {
-    // Brand new blank post
-    modalTitle.innerText = 'Create New Journal Article';
-    document.getElementById('modal-editor-sub').innerText = 'New publication for ENTHALPY Movement Journal';
-    document.getElementById('edit-post-id').value = '';
-    document.getElementById('edit-post-published-at').value = '';
-    document.getElementById('edit-title').value = '';
-    document.getElementById('edit-slug').value = '';
-    document.getElementById('edit-category').value = 'Movement Science';
-    document.getElementById('edit-author').value = 'ENTHALPY Movement Team';
-    document.getElementById('edit-reading-time').value = '5 min read';
-    document.getElementById('edit-image').value = 'assets/img_hero_studio.jpg';
-    document.getElementById('edit-excerpt').value = '';
-    document.getElementById('edit-content-editor').innerHTML = '<p>Write your article intro here...</p><h2>Biomechanical Analysis</h2><p>Explain the reformer principle and movement execution...</p>';
-    document.getElementById('edit-post-status').value = 'published';
-
-    // SEO Tab fields
-    document.getElementById('edit-seo-keyword').value = '';
-    document.getElementById('edit-seo-title').value = '';
-    document.getElementById('edit-seo-desc').value = '';
-    document.getElementById('edit-seo-canonical').value = '';
-    document.getElementById('edit-seo-robots').value = 'index, follow';
-
-    btnDelete.style.display = 'none';
-  }
-
-  updateContentStats();
-  updateSeoAudit();
-  modal.classList.add('open');
-}
-
-function closeBlogEditor() {
-  document.getElementById('blog-editor-modal').classList.remove('open');
-}
-
-function switchEditorTab(tabKey) {
-  const contentTab = document.getElementById('editor-tab-content');
-  const seoTab = document.getElementById('editor-tab-seo');
-  const btnContent = document.getElementById('tab-btn-content');
-  const btnSeo = document.getElementById('tab-btn-seo');
-
-  if (tabKey === 'content') {
-    contentTab.style.display = 'block';
-    seoTab.style.display = 'none';
-    btnContent.classList.add('active');
-    btnSeo.classList.remove('active');
-  } else {
-    contentTab.style.display = 'none';
-    seoTab.style.display = 'block';
-    btnContent.classList.remove('active');
-    btnSeo.classList.add('active');
-    updateSeoAudit();
-  }
-}
-
-function handleTitleInput(title) {
-  const slugInput = document.getElementById('edit-slug');
-  const autoSlug = title.toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .trim()
-    .replace(/\s+/g, '-');
-  
-  // Only override slug if it's currently empty or previously matched
-  if (!slugInput.value || slugInput.dataset.auto === 'true' || !document.getElementById('edit-post-id').value) {
-    slugInput.value = autoSlug;
-    slugInput.dataset.auto = 'true';
-  }
-
-  const seoTitleInput = document.getElementById('edit-seo-title');
-  if (!seoTitleInput.value || seoTitleInput.dataset.auto === 'true') {
-    seoTitleInput.value = title ? `${title} | ENTHALPY Pilates` : '';
-    seoTitleInput.dataset.auto = 'true';
-  }
-
-  updateSeoAudit();
-}
-
-function handleExcerptInput(excerpt) {
-  const seoDescInput = document.getElementById('edit-seo-desc');
-  if (!seoDescInput.value || seoDescInput.dataset.auto === 'true') {
-    seoDescInput.value = excerpt;
-    seoDescInput.dataset.auto = 'true';
-  }
-  updateSeoAudit();
-}
-
-function handleSeoTitleInput(val) {
-  document.getElementById('edit-seo-title').dataset.auto = 'false';
-  updateSeoAudit();
-}
-
-function handleSeoDescInput(val) {
-  document.getElementById('edit-seo-desc').dataset.auto = 'false';
-  updateSeoAudit();
-}
-
-function selectPresetImage(url) {
-  document.getElementById('edit-image').value = url;
-  updateSeoAudit();
-}
-
-function execFormat(cmd, val = null) {
-  document.execCommand(cmd, false, val);
-  const editor = document.getElementById('edit-content-editor');
-  editor.focus();
-  updateContentStats();
-  updateSeoAudit();
-}
-
-function insertLinkPrompt() {
-  const url = prompt('Enter destination link (e.g., https://... or classes.html):', 'https://');
-  if (url) {
-    execFormat('createLink', url);
-  }
-}
-
-function handleContentInput() {
-  updateContentStats();
-  updateSeoAudit();
-}
-
-function updateContentStats() {
-  const text = document.getElementById('edit-content-editor').innerText || '';
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  const chars = text.length;
-  const timeEst = Math.max(1, Math.ceil(words / 180)) + ' min read';
-
-  document.getElementById('stat-words').innerText = words;
-  document.getElementById('stat-chars').innerText = chars;
-  document.getElementById('stat-calc-time').innerText = timeEst;
-
-  const readingTimeInput = document.getElementById('edit-reading-time');
-  if (!readingTimeInput.value || readingTimeInput.dataset.auto === 'true') {
-    readingTimeInput.value = timeEst;
-    readingTimeInput.dataset.auto = 'true';
-  }
-}
-
-function updateSeoAudit() {
-  const title = document.getElementById('edit-title').value.trim();
-  const slug = document.getElementById('edit-slug').value.trim();
-  const keyword = document.getElementById('edit-seo-keyword').value.trim().toLowerCase();
-  const seoTitle = document.getElementById('edit-seo-title').value.trim() || title;
-  const seoDesc = document.getElementById('edit-seo-desc').value.trim() || document.getElementById('edit-excerpt').value.trim();
-  const content = document.getElementById('edit-content-editor').innerText || '';
-  const image = document.getElementById('edit-image').value.trim() || 'assets/img_hero_studio.jpg';
-  const words = content.trim() ? content.trim().split(/\s+/).length : 0;
-
-  // SERP Google Preview
-  document.getElementById('serp-preview-slug').innerText = slug || 'article-slug';
-  document.getElementById('serp-preview-title').innerText = seoTitle || 'Article Title | ENTHALPY Pilates';
-  document.getElementById('serp-preview-desc').innerText = seoDesc || 'Article excerpt and description snippet will appear here in Google SERP results...';
-
-  // Social OG Preview
-  document.getElementById('og-preview-title').innerText = seoTitle || title;
-  document.getElementById('og-preview-desc').innerText = seoDesc || 'Read notes on movement science from ENTHALPY Pilates.';
-  document.getElementById('og-preview-img').src = image;
-
-  // Character Meter: Title
-  const titleLen = seoTitle.length;
-  document.getElementById('title-char-count').innerText = titleLen;
-  const titleBar = document.getElementById('title-meter-fill');
-  const titleStatus = document.getElementById('title-meter-status');
-  const titlePct = Math.min(100, Math.round((titleLen / 60) * 100));
-  titleBar.style.width = titlePct + '%';
-  if (titleLen >= 50 && titleLen <= 60) {
-    titleBar.style.backgroundColor = '#34A853';
-    titleStatus.innerText = 'Optimal (50-60)';
-    titleStatus.style.color = '#137333';
-  } else if (titleLen > 60) {
-    titleBar.style.backgroundColor = '#EA4335';
-    titleStatus.innerText = 'Too long (>60)';
-    titleStatus.style.color = '#C5221F';
-  } else {
-    titleBar.style.backgroundColor = '#FBBC04';
-    titleStatus.innerText = 'Short (<50)';
-    titleStatus.style.color = '#B06000';
-  }
-
-  // Character Meter: Description
-  const descLen = seoDesc.length;
-  document.getElementById('desc-char-count').innerText = descLen;
-  const descBar = document.getElementById('desc-meter-fill');
-  const descStatus = document.getElementById('desc-meter-status');
-  const descPct = Math.min(100, Math.round((descLen / 160) * 100));
-  descBar.style.width = descPct + '%';
-  if (descLen >= 120 && descLen <= 160) {
-    descBar.style.backgroundColor = '#34A853';
-    descStatus.innerText = 'Optimal (120-160)';
-    descStatus.style.color = '#137333';
-  } else if (descLen > 160) {
-    descBar.style.backgroundColor = '#EA4335';
-    descStatus.innerText = 'Too long (>160)';
-    descStatus.style.color = '#C5221F';
-  } else {
-    descBar.style.backgroundColor = '#FBBC04';
-    descStatus.innerText = 'Short (<120)';
-    descStatus.style.color = '#B06000';
-  }
-
-  // Checklist Validation
-  let passedCount = 0;
-  const checkElem = (id, passed) => {
-    const el = document.getElementById(id);
-    if (passed) {
-      el.className = 'check-icon check-pass';
-      el.innerText = '✓';
-      passedCount++;
-    } else {
-      el.className = 'check-icon check-warn';
-      el.innerText = '✕';
-    }
-  };
-
-  const kwInTitle = keyword ? seoTitle.toLowerCase().includes(keyword) : true;
-  const kwInDesc = keyword ? seoDesc.toLowerCase().includes(keyword) : true;
-  const kwInSlug = keyword ? slug.toLowerCase().includes(keyword.replace(/\s+/g, '-')) : true;
-  const kwInContent = keyword ? content.toLowerCase().includes(keyword) : true;
-  const depthGood = words >= 50; // flexible test
-  const canonicalConfigured = !!document.getElementById('edit-seo-canonical').value || !!slug;
-
-  checkElem('chk-title', kwInTitle);
-  checkElem('chk-desc', kwInDesc);
-  checkElem('chk-slug', kwInSlug);
-  checkElem('chk-content', kwInContent);
-  checkElem('chk-length', depthGood);
-  checkElem('chk-canonical', canonicalConfigured);
-
-  // Score Calculation
-  const totalChecks = 6;
-  const score = Math.round((passedCount / totalChecks) * 100);
-  const scoreVal = document.getElementById('seo-score-val');
-  const scoreLbl = document.getElementById('seo-score-label');
-  const scoreBadge = document.getElementById('seo-score-badge');
-
-  scoreVal.innerText = score + '%';
-  if (score >= 80) {
-    scoreBadge.className = 'seo-score-pill seo-score-good';
-    scoreLbl.innerText = 'Optimal';
-  } else if (score >= 60) {
-    scoreBadge.className = 'seo-score-pill seo-score-fair';
-    scoreLbl.innerText = 'Good';
-  } else {
-    scoreBadge.className = 'seo-score-pill seo-score-poor';
-    scoreLbl.innerText = 'Needs Work';
-  }
-}
-
-async function saveBlogPost(statusOverride) {
-  const id = document.getElementById('edit-post-id').value;
-  const title = document.getElementById('edit-title').value.trim();
-  const slug = document.getElementById('edit-slug').value.trim();
-  const category = document.getElementById('edit-category').value;
-  const author = document.getElementById('edit-author').value.trim();
-  const readingTime = document.getElementById('edit-reading-time').value.trim();
-  const featuredImage = document.getElementById('edit-image').value.trim();
-  const excerpt = document.getElementById('edit-excerpt').value.trim();
-  const content = document.getElementById('edit-content-editor').innerHTML;
-  const status = statusOverride || document.getElementById('edit-post-status').value;
-
-  const seo = {
-    metaTitle: document.getElementById('edit-seo-title').value.trim() || `${title} | ENTHALPY Pilates`,
-    metaDescription: document.getElementById('edit-seo-desc').value.trim() || excerpt,
-    focusKeyword: document.getElementById('edit-seo-keyword').value.trim(),
-    canonicalUrl: document.getElementById('edit-seo-canonical').value.trim() || `https://enthalpypilatesstudio.com/journal/${slug}`,
-    ogTitle: document.getElementById('edit-seo-title').value.trim() || title,
-    ogDescription: document.getElementById('edit-seo-desc').value.trim() || excerpt,
-    ogImage: featuredImage || 'assets/img_hero_studio.jpg',
-    robots: document.getElementById('edit-seo-robots').value
-  };
-
-  if (!title) {
-    alert('Please enter an article title.');
-    switchEditorTab('content');
-    document.getElementById('edit-title').focus();
-    return;
-  }
-
-  const payload = {
-    title,
-    slug,
-    category,
-    author,
-    readingTime,
-    featuredImage,
-    excerpt,
-    content,
-    status,
-    seo
-  };
-
-  try {
-    const isEdit = !!id;
-    const url = isEdit ? `/api/posts/${id}` : '/api/posts';
-    const method = isEdit ? 'PUT' : 'POST';
-
-    const res = await fetch(url, {
-      method,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
+  function updateSlugPreview() { $('#slug-prev').textContent = slugify($('#f-slug').value || $('#f-title').value) || '…'; }
+  $('#f-title').addEventListener('input', updateSlugPreview);
+  $('#f-slug').addEventListener('input', updateSlugPreview);
+  function updateCounters() {
+    $$('.counter').forEach(function (c) {
+      var v = $('#' + c.dataset.for).value.length;
+      c.textContent = v + ' / ' + c.dataset.max + ' recommended';
+      c.style.color = v > +c.dataset.max ? '#9A2B1F' : '';
     });
-
-    if (res.ok) {
-      const saved = await res.json();
-      showToast(isEdit ? `Article "${title}" updated successfully!` : `Article "${title}" published!`);
-      closeBlogEditor();
-      await loadBlogPosts();
-    } else {
-      const errData = await res.json();
-      alert('Error saving article: ' + (errData.error || 'Server error'));
-    }
-  } catch (err) {
-    console.error('Save error:', err);
-    // Offline local fallback
-    if (id) {
-      const idx = adminBlogPosts.findIndex(p => p.id === id);
-      if (idx !== -1) adminBlogPosts[idx] = { ...adminBlogPosts[idx], ...payload, updatedAt: new Date().toISOString() };
-    } else {
-      adminBlogPosts.unshift({ ...payload, id: 'post-' + Date.now(), updatedAt: new Date().toISOString() });
-    }
-    showToast('Saved locally in dashboard memory');
-    closeBlogEditor();
-    updateBlogStats();
-    renderBlogTable(adminBlogPosts);
   }
-}
+  ['#f-mt', '#f-md'].forEach(function (s) { $(s).addEventListener('input', updateCounters); });
 
-async function deleteCurrentPost() {
-  const id = document.getElementById('edit-post-id').value;
-  if (!id) return;
-  await deleteBlogPost(id);
-  closeBlogEditor();
-}
-
-async function deleteBlogPost(id) {
-  if (!confirm('Are you sure you want to delete this journal article? This action cannot be undone.')) {
-    return;
-  }
-
-  try {
-    const res = await fetch(`/api/posts/${id}`, { method: 'DELETE' });
-    if (res.ok) {
-      showToast('Article deleted successfully.');
-      await loadBlogPosts();
-    } else {
-      adminBlogPosts = adminBlogPosts.filter(p => p.id !== id);
-      showToast('Article removed from directory.');
-      updateBlogStats();
-      renderBlogTable(adminBlogPosts);
-    }
-  } catch (err) {
-    adminBlogPosts = adminBlogPosts.filter(p => p.id !== id);
-    showToast('Article removed from directory.');
-    updateBlogStats();
-    renderBlogTable(adminBlogPosts);
-  }
-}
-
-async function toggleBlogStatus(id) {
-  const post = adminBlogPosts.find(p => p.id === id);
-  if (!post) return;
-
-  const newStatus = post.status === 'published' ? 'draft' : 'published';
-  try {
-    const res = await fetch(`/api/posts/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ status: newStatus })
+  // Paste / save cleaner: keeps structure, drops Google Docs / Word styling.
+  var KEEP = { P: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, STRONG: 1, EM: 1, A: 1, UL: 1, OL: 1, LI: 1, BLOCKQUOTE: 1, CITE: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TH: 1, TD: 1, IMG: 1, FIGURE: 1, FIGCAPTION: 1, BR: 1, SPAN: 1, DIV: 1, SUP: 1, SUB: 1 };
+  var KEEP_CLASS = { kt: 1, tip: 1, steps: 1, sources: 1, ey: 1 };
+  function cleanNode(node, out) {
+    Array.prototype.forEach.call(node.childNodes, function (n) {
+      if (n.nodeType === 3) { out.appendChild(document.createTextNode(n.nodeValue)); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.tagName.toUpperCase(), style = (n.getAttribute('style') || '').toLowerCase();
+      if (/^(SCRIPT|STYLE|META|LINK|TITLE|O:P|XML)$/.test(tag)) return;
+      if (tag === 'H1') tag = 'H2';
+      if (tag === 'B') tag = /font-weight:\s*(normal|400)/.test(style) ? 'SPAN' : 'STRONG';
+      if (tag === 'I') tag = 'EM';
+      if (tag === 'SPAN' && /font-weight:\s*(700|bold)/.test(style)) tag = 'STRONG';
+      else if (tag === 'SPAN' && /font-style:\s*italic/.test(style)) tag = 'EM';
+      if (!KEEP[tag] && !/^(SVG|PATH|TEXT|CIRCLE|RECT|LINE|POLYLINE|G)$/.test(tag)) { cleanNode(n, out); return; }
+      if (/^(SVG)$/.test(tag)) { out.appendChild(n.cloneNode(true)); return; }
+      var cls = (n.getAttribute('class') || '').split(/\s+/).filter(function (c) { return KEEP_CLASS[c]; }).join(' ');
+      if ((tag === 'SPAN' || tag === 'DIV') && !cls) {
+        // a plain <div> holding blocks is unwrapped; one holding only text becomes a paragraph
+        if (tag === 'DIV' && !n.querySelector('p,h1,h2,h3,h4,h5,h6,ul,ol,table,blockquote,figure,div')) {
+          var p = document.createElement('p'); cleanNode(n, p);
+          if (p.textContent.trim() || p.querySelector('img')) out.appendChild(p);
+        } else cleanNode(n, out);
+        return;
+      }
+      var el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (tag === 'A') {
+        var href = n.getAttribute('href') || '';
+        if (/^(https?:|mailto:|tel:|\/|#)/i.test(href)) el.setAttribute('href', href);
+        if (/^https?:/i.test(href) && href.indexOf(location.host) === -1) { el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener'); }
+      }
+      if (tag === 'IMG') {
+        var s = n.getAttribute('src') || '';
+        if (!/^(\/|https:)/.test(s)) return;
+        el.setAttribute('src', s);
+        el.setAttribute('alt', n.getAttribute('alt') || '');
+      }
+      if (n.getAttribute('lang')) el.setAttribute('lang', n.getAttribute('lang'));
+      if ((tag === 'TH' || tag === 'TD') && n.getAttribute('colspan')) el.setAttribute('colspan', n.getAttribute('colspan'));
+      cleanNode(n, el);
+      out.appendChild(el);
     });
-    if (res.ok) {
-      showToast(`Article status updated to ${newStatus}`);
-      await loadBlogPosts();
+    return out;
+  }
+  function cleanHtml(html) {
+    var doc = new DOMParser().parseFromString('<div>' + html + '</div>', 'text/html');
+    var out = cleanNode(doc.body.firstChild, document.createElement('div'));
+    // drop empty paragraphs
+    $$('p', out).forEach(function (p) { if (!p.textContent.trim() && !p.querySelector('img,br')) p.remove(); });
+    return out.innerHTML;
+  }
+  rte.addEventListener('paste', function (e) {
+    var html = e.clipboardData && e.clipboardData.getData('text/html');
+    if (!html) return;
+    e.preventDefault();
+    document.execCommand('insertHTML', false, cleanHtml(html));
+  });
+
+  // Toolbar
+  var BLOCKS = {
+    kt: '<div class="kt"><span class="ey">Key takeaways</span><ul><li>First key point</li><li>Second key point</li><li>Third key point</li></ul></div><p></p>',
+    tip: '<div class="tip"><div><h5>Instructor tip</h5><p>Write the tip here.</p></div></div><p></p>',
+    steps: '<ol class="steps"><li>First step</li><li>Second step</li><li>Third step</li></ol><p></p>',
+    faq: '<h2>Frequently asked questions</h2><h3>First question?</h3><p>Answer.</p><h3>Second question?</h3><p>Answer.</p>'
+  };
+  $('#toolbar').addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); });
+  $('#toolbar').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b || b.id === 'toggle-src') return;
+    if (!src.classList.contains('hidden')) { toast('Switch back from HTML view to use the toolbar.', true); return; }
+    rte.focus();
+    if (b.dataset.block) { document.execCommand('insertHTML', false, BLOCKS[b.dataset.block]); return; }
+    var cmd = b.dataset.cmd;
+    if (cmd === 'link') {
+      var url = prompt('Link address (https://… or /blog/…)');
+      if (url && /^(https?:|mailto:|tel:|\/|#)/i.test(url)) document.execCommand('createLink', false, url);
       return;
     }
-  } catch (e) {}
+    if (cmd === 'image') { pickImage(function (u, alt) { document.execCommand('insertHTML', false, '<figure><img src="' + escH(u) + '" alt="' + escH(alt) + '"><figcaption>' + escH(alt) + '</figcaption></figure><p></p>'); }); return; }
+    document.execCommand(cmd, false, b.dataset.val || null);
+  });
+  function showRte() { rte.classList.remove('hidden'); src.classList.add('hidden'); $('#toggle-src').textContent = 'HTML'; }
+  $('#toggle-src').addEventListener('click', function () {
+    if (src.classList.contains('hidden')) {
+      src.value = rte.innerHTML; rte.classList.add('hidden'); src.classList.remove('hidden'); this.textContent = 'Visual';
+    } else { rte.innerHTML = src.value; showRte(); }
+  });
 
-  post.status = newStatus;
-  showToast(`Article status updated to ${newStatus}`);
-  updateBlogStats();
-  renderBlogTable(adminBlogPosts);
-}
+  // Images
+  function readFile(file) {
+    return new Promise(function (res, rej) {
+      if (!file) return rej(new Error('No file'));
+      if (file.size > 10 * 1024 * 1024) return rej(new Error('Image is too large (max 10 MB).'));
+      var r = new FileReader();
+      r.onload = function () { res(r.result); };
+      r.onerror = function () { rej(new Error('Could not read the file.')); };
+      r.readAsDataURL(file);
+    });
+  }
+  function upload(file) {
+    return readFile(file).then(function (dataUrl) { return api('POST', '/api/admin/upload', { dataUrl: dataUrl, name: file.name }); });
+  }
+  function pickImage(done) {
+    var inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = 'image/jpeg,image/png,image/webp,image/gif';
+    inp.onchange = function () {
+      var f = inp.files[0];
+      toast('Uploading image…');
+      upload(f).then(function (r) { done(r.url, prompt('Describe this image (alt text)', '') || ''); }).catch(function (err) { toast(err.message, true); });
+    };
+    inp.click();
+  }
+  $('#f-imgfile').addEventListener('change', function () {
+    var f = this.files[0];
+    if (!f) return;
+    $('#img-prev').textContent = 'Uploading…';
+    upload(f).then(function (r) { setImage(r.url); toast('Image uploaded'); })
+      .catch(function (err) { setImage(state.image); toast(err.message, true); });
+  });
+  $('#rm-img').addEventListener('click', function () { setImage(''); $('#f-imgfile').value = ''; });
 
-// Initialise blog posts on load
-document.addEventListener('DOMContentLoaded', () => {
-  loadBlogPosts();
-});
+  // Save
+  $('#post-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('#form-err').textContent = '';
+    var status = $('input[name="status"]:checked').value;
+    if (!src.classList.contains('hidden')) rte.innerHTML = src.value;
+    var body = {
+      title: $('#f-title').value.trim(),
+      slug: $('#f-slug').value.trim(),
+      excerpt: $('#f-excerpt').value.trim(),
+      content: cleanHtml(rte.innerHTML),
+      featuredImage: state.image,
+      featuredImageAlt: $('#f-imgalt').value.trim(),
+      featuredImageCaption: $('#f-imgcap').value.trim(),
+      category: $('#f-cat').value.trim(),
+      tags: $('#f-tags').value.split(',').map(function (t) { return t.trim(); }).filter(Boolean),
+      readingTime: $('#f-rt').value.trim(),
+      seo: { metaTitle: $('#f-mt').value.trim(), metaDescription: $('#f-md').value.trim(), keywords: $('#f-kw').value.trim() },
+      status: status,
+      publishAt: status === 'scheduled' ? fromIstInput($('#f-when').value) : null
+    };
+    if (!body.title) { $('#form-err').textContent = 'Add a title first.'; return; }
+    if (status === 'scheduled' && !body.publishAt) { $('#form-err').textContent = 'Pick the date and time to publish.'; return; }
+    if (status === 'scheduled' && Date.parse(body.publishAt) < Date.now() && !confirm('That time is in the past, so the post will go live straight away. Continue?')) return;
+    if (body.featuredImage && !body.featuredImageAlt) { $('#form-err').textContent = 'Add alt text for the featured image (it helps Google and screen readers).'; return; }
+    var btn = $('#save-btn'); btn.disabled = true;
+    var p = state.editing;
+    api(p ? 'PUT' : 'POST', p ? '/api/admin/posts/' + p.id : '/api/admin/posts', body).then(function (saved) {
+      toast(saved.live ? 'Saved. The post is live.' : saved.status === 'scheduled' ? 'Scheduled for ' + fmt(saved.publishAt) + ' (IST).' : 'Draft saved.');
+      openEditor(saved);
+    }).catch(function (err) { $('#form-err').textContent = err.message; })
+      .then(function () { btn.disabled = false; });
+  });
+  $('#del-post').addEventListener('click', function () {
+    var p = state.editing;
+    if (!p || !confirm('Delete "' + p.title + '"? This cannot be undone.')) return;
+    api('DELETE', '/api/admin/posts/' + p.id).then(function () { toast('Post deleted'); loadPosts(); tab('posts'); }).catch(function (err) { toast(err.message, true); });
+  });
 
+  // ── Leads ──
+  var TYPE_LABEL = { waitlist: 'Waitlist', contact: 'Contact', newsletter: 'Newsletter' };
+  function loadLeads() {
+    return api('GET', '/api/admin/leads').then(function (leads) { state.leads = leads; renderLeads(); }).catch(function (err) { toast(err.message, true); });
+  }
+  function renderLeads() {
+    var L = state.leads;
+    var count = function (f) { return L.filter(f).length; };
+    var fresh = count(function (l) { return l.status === 'new'; });
+    $('#new-count').textContent = fresh;
+    $('#new-count').classList.toggle('hidden', !fresh);
+    $('#lead-stats').innerHTML = [
+      ['All leads', L.length], ['New', fresh],
+      ['Waitlist', count(function (l) { return l.type === 'waitlist'; })],
+      ['Contact', count(function (l) { return l.type === 'contact'; })],
+      ['Newsletter', count(function (l) { return l.type === 'newsletter'; })]
+    ].map(function (s) { return '<div class="stat"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>'; }).join('');
+    var t = $('#lf-type').value, st = $('#lf-status').value, q = $('#lf-q').value.trim().toLowerCase();
+    var rows = L.filter(function (l) {
+      return (!t || l.type === t) && (!st || l.status === st) &&
+        (!q || [l.name, l.phone, l.email, l.message, l.goal].join(' ').toLowerCase().indexOf(q) !== -1);
+    });
+    $('#leads-body').innerHTML = rows.length ? rows.map(function (l) {
+      var digits = String(l.phone || '').replace(/\D/g, '');
+      var wa = digits ? (digits.length === 10 ? '91' + digits : digits) : '';
+      var details = [l.goal && 'Goal: ' + l.goal, l.preferredTime && 'Time: ' + l.preferredTime, l.message].filter(Boolean).join('\n');
+      return '<tr>' +
+        '<td class="sm">' + escH(fmt(l.createdAt)) + '<br><span class="muted">' + escH(l.reference || '') + '</span></td>' +
+        '<td><b>' + escH(TYPE_LABEL[l.type] || l.type) + '</b><br><span class="sm muted">' + escH(l.source || l.page || '') + '</span></td>' +
+        '<td class="contact"><b>' + escH(l.name || '—') + '</b>' +
+          (l.phone ? '<a href="tel:' + escH(l.phone) + '">' + escH(l.phone) + '</a><a href="https://wa.me/' + wa + '" target="_blank" rel="noopener">WhatsApp ↗</a>' : '') +
+          (l.email ? '<a href="mailto:' + escH(l.email) + '">' + escH(l.email) + '</a>' : '') + '</td>' +
+        '<td><div class="lead-detail">' + escH(details || '—') + '</div>' + (l.note ? '<div class="sm muted" style="margin-top:6px">Note: ' + escH(l.note) + '</div>' : '') + '</td>' +
+        '<td><select class="inp status" data-status="' + l.id + '">' + ['new', 'contacted', 'converted', 'closed'].map(function (s) {
+          return '<option value="' + s + '"' + (l.status === s ? ' selected' : '') + '>' + s.charAt(0).toUpperCase() + s.slice(1) + '</option>';
+        }).join('') + '</select></td>' +
+        '<td><div class="actions"><button class="btn btn-o small" data-note="' + l.id + '">Note</button><button class="btn btn-o small" data-del-lead="' + l.id + '">Delete</button></div></td></tr>';
+    }).join('') : '<tr><td colspan="6" class="empty">' + (L.length ? 'No leads match these filters.' : 'No leads yet. Form submissions from the website will appear here.') + '</td></tr>';
+  }
+  ['#lf-type', '#lf-status'].forEach(function (s) { $(s).addEventListener('change', renderLeads); });
+  $('#lf-q').addEventListener('input', renderLeads);
+  $('#leads-body').addEventListener('change', function (e) {
+    var s = e.target.closest('[data-status]');
+    if (!s) return;
+    api('PATCH', '/api/admin/leads/' + s.dataset.status, { status: s.value }).then(function (lead) {
+      var i = state.leads.findIndex(function (l) { return l.id === lead.id; });
+      state.leads[i] = lead; renderLeads(); toast('Status updated');
+    }).catch(function (err) { toast(err.message, true); });
+  });
+  $('#leads-body').addEventListener('click', function (e) {
+    var n = e.target.closest('[data-note]'), d = e.target.closest('[data-del-lead]');
+    if (n) {
+      var lead = state.leads.find(function (l) { return l.id === n.dataset.note; });
+      var note = prompt('Note for ' + (lead.name || 'this lead'), lead.note || '');
+      if (note === null) return;
+      api('PATCH', '/api/admin/leads/' + lead.id, { note: note }).then(function (updated) {
+        Object.assign(lead, updated); renderLeads(); toast('Note saved');
+      }).catch(function (err) { toast(err.message, true); });
+    }
+    if (d && confirm('Delete this lead? This cannot be undone.')) {
+      api('DELETE', '/api/admin/leads/' + d.dataset.delLead).then(function () {
+        state.leads = state.leads.filter(function (l) { return l.id !== d.dataset.delLead; }); renderLeads(); toast('Lead deleted');
+      }).catch(function (err) { toast(err.message, true); });
+    }
+  });
+
+  // ── Settings ──
+  $('#pw-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = $('#pw-msg');
+    msg.style.color = '';
+    if ($('#pw-new').value !== $('#pw-new2').value) { msg.style.color = '#9A2B1F'; msg.textContent = 'The new passwords do not match.'; return; }
+    api('POST', '/api/admin/password', { currentPassword: $('#pw-cur').value, newPassword: $('#pw-new').value })
+      .then(function () { $('#pw-form').reset(); msg.style.color = '#2F5D3A'; msg.textContent = 'Password changed. Use the new one next time you log in.'; })
+      .catch(function (err) { msg.style.color = '#9A2B1F'; msg.textContent = err.message; });
+  });
+
+  // ── Start ──
+  api('GET', '/api/admin/me').then(function (r) { r.loggedIn ? showApp() : showLogin(); }).catch(showLogin);
+})();
 </script>
-
 </body>
 </html>

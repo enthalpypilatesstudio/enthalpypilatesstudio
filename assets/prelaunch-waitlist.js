@@ -95,7 +95,7 @@
     <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
     <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" aria-hidden="true" role="dialog">
       <header class="mobile-nav-header">
-        <a href="index.html" aria-label="ENTHALPY Home" onclick="window.closeMobileMenu()">
+        <a href="/" aria-label="ENTHALPY Home" onclick="window.closeMobileMenu()">
           <img class="mobile-nav-logo" src="assets/4062cf8f-9648-48a4-bfa4-c32fb8024892.svg" alt="ENTHALPY">
         </a>
         <button id="mobile-nav-close" class="mb mobile-nav-close" aria-label="Close menu" onclick="window.closeMobileMenu()">
@@ -106,20 +106,19 @@
       </header>
 
       <nav class="mn" aria-label="Main Navigation">
-        <a href="classes.html" onclick="window.closeMobileMenu()"><span>Classes</span><span class="n">01</span></a>
-        <a href="timetable.html" onclick="window.closeMobileMenu()"><span>Timetable</span><span class="n">02</span></a>
-        <a href="new-here.html" onclick="window.closeMobileMenu()"><span>New here</span><span class="n">03</span></a>
-        <a href="pricing.html" onclick="window.closeMobileMenu()"><span>Pricing</span><span class="n">04</span></a>
-        <a href="instructors.html" onclick="window.closeMobileMenu()"><span>Instructors</span><span class="n">05</span></a>
-        <a href="studio.html" onclick="window.closeMobileMenu()"><span>Studio</span><span class="n">06</span></a>
-        <a href="about.html" onclick="window.closeMobileMenu()"><span>About</span><span class="n">07</span></a>
-        <a href="philosophy.html" onclick="window.closeMobileMenu()"><span>Philosophy</span><span class="n">08</span></a>
-        <a href="blog.html" onclick="window.closeMobileMenu()"><span>Blog</span><span class="n">09</span></a>
+        <a href="/classes" onclick="window.closeMobileMenu()"><span>Classes <small class="soon">Soon</small></span><span class="n">01</span></a>
+        <a href="/timetable" onclick="window.closeMobileMenu()"><span>Timetable <small class="soon">Soon</small></span><span class="n">02</span></a>
+        <a href="/new-here" onclick="window.closeMobileMenu()"><span>New here</span><span class="n">03</span></a>
+        <a href="/pricing" onclick="window.closeMobileMenu()"><span>Pricing <small class="soon">Soon</small></span><span class="n">04</span></a>
+        <a href="/instructors" onclick="window.closeMobileMenu()"><span>Instructors <small class="soon">Soon</small></span><span class="n">05</span></a>
+        <a href="/studio" onclick="window.closeMobileMenu()"><span>Studio <small class="soon">Soon</small></span><span class="n">06</span></a>
+        <a href="/blog" onclick="window.closeMobileMenu()"><span>Blog</span><span class="n">07</span></a>
+        <a href="/about" onclick="window.closeMobileMenu()"><span>About</span><span class="n">08</span></a>
       </nav>
 
       <div class="mobile-nav-quick-links">
-        <a href="contact.html" onclick="window.closeMobileMenu()">Contact</a>
-        <a href="faq.html" onclick="window.closeMobileMenu()">FAQ</a>
+        <a href="/contact" onclick="window.closeMobileMenu()">Contact</a>
+        <a href="/faq" onclick="window.closeMobileMenu()">FAQ</a>
         <a href="https://wa.me/919589992237?text=Hi%20ENTHALPY%20Studio%2C%20I%20would%20like%20to%20know%20more%20about%20the%20Defence%20Colony%20waitlist." target="_blank" rel="noopener">WhatsApp</a>
         <a href="tel:+919589992237">Call</a>
       </div>
@@ -195,56 +194,60 @@
   };
 
   // 5. Handle Form Submission
+  // Every waitlist form (the pop-up and the inline forms on pages) is saved on the server
+  // and shows up in the admin panel under Leads.
   window.handleWaitlistSubmit = async function (e) {
     e.preventDefault();
     const form = e.target;
     const btn = form.querySelector('button[type="submit"]');
+    const label = btn ? btn.innerText : '';
     if (btn) {
-      btn.innerText = 'Registering on Waitlist...';
+      btn.innerText = 'Joining the waitlist...';
       btn.disabled = true;
     }
+    let errBox = form.querySelector('.lead-msg');
+    if (!errBox) {
+      errBox = document.createElement('p');
+      errBox.className = 'lead-msg';
+      errBox.setAttribute('role', 'status');
+      form.appendChild(errBox);
+    }
+    errBox.className = 'lead-msg';
+    errBox.textContent = '';
 
-    const name = form.querySelector('#wl-name')?.value || form.querySelector('input[name="name"]')?.value || '';
-    const phone = form.querySelector('#wl-phone')?.value || form.querySelector('input[name="phone"]')?.value || '';
-    const email = form.querySelector('#wl-email')?.value || form.querySelector('input[name="email"]')?.value || '';
-    const goal = form.querySelector('#wl-goal')?.value || 'Athletic Core Strength & Conditioning';
-    const time = form.querySelector('#wl-time')?.value || 'Early Morning';
-
+    const val = (sel) => (form.querySelector(sel)?.value || '').trim();
     const leadData = {
-      name,
-      phone,
-      email,
-      goal,
-      time,
-      location: 'Defence Colony, New Delhi',
-      audience: 'Men & Women',
-      submittedAt: new Date().toISOString()
+      type: 'waitlist',
+      source: form.id === 'waitlist-form' ? 'waitlist-popup' : 'waitlist-form',
+      name: val('#wl-name') || val('input[name="name"]'),
+      phone: val('#wl-phone') || val('input[name="phone"]'),
+      email: val('#wl-email') || val('input[name="email"]'),
+      goal: val('#wl-goal') || val('select[name="goal"]'),
+      preferredTime: val('#wl-time') || val('select[name="time"]'),
+      website: val('input[name="website"]'),
+      page: location.pathname
     };
 
-    // Store lead locally in browser localStorage
     try {
-      const existing = JSON.parse(localStorage.getItem('enthalpy_waitlist_leads') || '[]');
-      existing.push(leadData);
-      localStorage.setItem('enthalpy_waitlist_leads', JSON.stringify(existing));
-    } catch (err) {
-      console.warn('Storage unavailable:', err);
-    }
-
-    // Try posting to admin lead endpoint if backend server is running
-    try {
-      await fetch('/api/waitlist', {
+      const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(leadData)
       });
-    } catch (apiErr) {
-      // Gracefully fall back to local confirmation
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || 'Something went wrong. Please try again.');
+      form.reset();
+      if (window.dataLayer) window.dataLayer.push({ event: 'lead_submit', lead_type: 'waitlist' });
+      showWaitlistSuccess(body.reference || 'ENT-WAITLIST');
+    } catch (err) {
+      errBox.className = 'lead-msg err';
+      errBox.textContent = err.message || 'Could not send. Please check your connection and try again.';
+    } finally {
+      if (btn) {
+        btn.innerText = label;
+        btn.disabled = false;
+      }
     }
-
-    const num = Math.floor(100 + Math.random() * 900);
-    const code = `ENT-DEF-${num}`;
-
-    showWaitlistSuccess(code);
   };
 
   function showWaitlistSuccess(code) {

@@ -11,8 +11,8 @@
   --rule: #6A4E40;
   --paper: #FBF9F5;
   --line: #D7C9B8;
-  --serif: 'Cormorant Garamond', Georgia, serif;
-  --sans: Manrope, 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --sans: Figtree, 'Helvetica Neue', Arial, sans-serif;
   --spring: cubic-bezier(.34, 1.56, .64, 1);
   --ease: cubic-bezier(.22, .61, .36, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
