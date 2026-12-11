@@ -27,7 +27,7 @@
   .top nav{display:flex;gap:4px;flex:1}
   .top nav button{background:none;border:0;color:#D7C9B8;padding:10px 14px;cursor:pointer;font-weight:600;font-size:14px;border-radius:2px}
   .top nav button.on{background:#F5F1EA;color:#4A342A}
-  .top nav button .count{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#B2967D;color:#4A342A;font-size:12px}
+  .top nav button .count{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:#F5F1EA;color:#4A342A;font-size:12px}
   .top a,.top .ghost{color:#D7C9B8;font-size:14px;text-decoration:none;background:none;border:0;cursor:pointer}
   main.admin{max-width:1400px;margin:0 auto;padding:32px 24px 80px}
   .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
@@ -65,7 +65,7 @@
   .ed .main{display:flex;flex-direction:column;gap:18px}
   .ed aside{display:flex;flex-direction:column;gap:16px;position:sticky;top:84px}
   .box{background:#FBF9F5;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px}
-  .box h3{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .box h3,.bh{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
   .radio{display:flex;flex-direction:column;gap:8px}
   .radio label{display:flex;gap:10px;align-items:center;font-size:14px;cursor:pointer}
   .tb{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border:1px solid #B2967D;border-bottom:0;background:#F5F1EA;position:sticky;top:64px;z-index:5}
@@ -142,7 +142,7 @@
   <main class="admin">
     <!-- POSTS LIST -->
     <section id="tab-posts">
-      <div class="head"><div><span class="ey">Blog</span><h1>Blog posts</h1></div><button class="btn" id="new-post">+ New post</button></div>
+      <div class="head"><div><h1>Blog posts</h1></div><button class="btn" id="new-post">+ New post</button></div>
       <div class="card"><table class="list"><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Last edited</th><th></th></tr></thead><tbody id="posts-body"></tbody></table></div>
     </section>
 
@@ -189,7 +189,7 @@
 
         <aside>
           <div class="box">
-            <h3>Publish</h3>
+            <h2 class="bh">Publish</h2>
             <div class="radio">
               <label><input type="radio" name="status" value="draft" checked> Save as draft (not public)</label>
               <label><input type="radio" name="status" value="published"> Publish now</label>
@@ -202,7 +202,7 @@
             <button class="btn btn-o small danger hidden" type="button" id="del-post" style="color:#fff">Delete post</button>
           </div>
           <div class="box">
-            <h3>Featured image</h3>
+            <h2 class="bh">Featured image</h2>
             <div class="img-prev" id="img-prev">No image</div>
             <input type="file" id="f-imgfile" accept="image/jpeg,image/png,image/webp,image/gif">
             <div class="fld"><label for="f-imgalt">Alt text <span class="hint">describe the photo</span></label><input id="f-imgalt" class="inp" maxlength="200"></div>
@@ -210,13 +210,13 @@
             <button type="button" class="btn btn-o small" id="rm-img">Remove image</button>
           </div>
           <div class="box">
-            <h3>Details</h3>
+            <h2 class="bh">Details</h2>
             <div class="fld"><label for="f-cat">Category</label><input id="f-cat" class="inp" list="cat-list" maxlength="60" placeholder="e.g. The Science"><datalist id="cat-list"></datalist></div>
             <div class="fld"><label for="f-tags">Tags <span class="hint">comma separated</span></label><input id="f-tags" class="inp" maxlength="300"></div>
             <div class="fld"><label for="f-rt">Reading time <span class="hint">leave empty to calculate</span></label><input id="f-rt" class="inp" maxlength="30" placeholder="e.g. 6 min read"></div>
           </div>
           <div class="box">
-            <h3>Google (SEO)</h3>
+            <h2 class="bh">Google (SEO)</h2>
             <div class="fld"><label for="f-mt">SEO title</label><input id="f-mt" class="inp" maxlength="120"><span class="counter" data-for="f-mt" data-max="60"></span></div>
             <div class="fld"><label for="f-md">Meta description</label><textarea id="f-md" class="inp" maxlength="320" rows="3"></textarea><span class="counter" data-for="f-md" data-max="160"></span></div>
             <div class="fld"><label for="f-kw">Keywords</label><input id="f-kw" class="inp" maxlength="300"></div>
@@ -227,7 +227,7 @@
 
     <!-- LEADS -->
     <section id="tab-leads" class="hidden">
-      <div class="head"><div><span class="ey">Website forms</span><h1>Leads</h1></div><a class="btn btn-o" href="/api/admin/leads.csv">Download CSV</a></div>
+      <div class="head"><div><h1>Leads</h1></div><a class="btn btn-o" href="/api/admin/leads.csv">Download CSV</a></div>
       <div class="stats" id="lead-stats"></div>
       <div class="filters">
         <select class="inp" id="lf-type"><option value="">All forms</option><option value="waitlist">Waitlist</option><option value="contact">Contact</option><option value="newsletter">Newsletter</option></select>
@@ -239,9 +239,9 @@
 
     <!-- SETTINGS -->
     <section id="tab-settings" class="hidden">
-      <div class="head"><div><span class="ey">Account</span><h1>Settings</h1></div></div>
+      <div class="head"><div><h1>Settings</h1></div></div>
       <form id="pw-form" class="box" style="max-width:460px">
-        <h3>Change password</h3>
+        <h2 class="bh">Change password</h2>
         <div class="fld"><label for="pw-cur">Current password</label><input id="pw-cur" class="inp" type="password" autocomplete="current-password" required></div>
         <div class="fld"><label for="pw-new">New password <span class="hint">at least 10 characters</span></label><input id="pw-new" class="inp" type="password" autocomplete="new-password" minlength="10" required></div>
         <div class="fld"><label for="pw-new2">Repeat new password</label><input id="pw-new2" class="inp" type="password" autocomplete="new-password" minlength="10" required></div>
