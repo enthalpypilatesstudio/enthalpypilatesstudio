@@ -275,18 +275,50 @@ app.get(['/journal', '/journal.html', '/blog.html', '/article', '/article.html']
 app.get('/journal/:slug', (req, res) => res.redirect(301, `/blog/${slugify(req.params.slug)}`));
 
 // ── Coming-soon sections ──
-app.get(/^\/([a-z-]+?)(\.html)?\/?$/, (req, res, next) => {
-  const key = COMING_SOON_ROUTES[req.params[0]];
-  if (!key) return next();
-  html(res, renderComingSoon(key));
+// Only the sections in the menu show a coming-soon page. Every other page on the
+// site is taken down for now and sends visitors to the home page (302, temporary,
+// so the pages can come back after launch).
+const MENU_SOON = new Set(['classes', 'timetable', 'pricing', 'instructors', 'studio']);
+const LIVE_FILES = new Set(['index', 'new-here', '404', 'admin']);
+app.get(/^\/([a-zA-Z0-9_ -]+?)(\.html)?\/?$/, (req, res, next) => {
+  const name = decodeURIComponent(req.params[0]);
+  if (MENU_SOON.has(name)) return html(res, renderComingSoon(name));
+  if (name === 'new-here' && req.params[1]) return res.redirect(301, '/new-here');
+  if (name === 'index') return res.redirect(301, '/');
+  const isDownPage = COMING_SOON_ROUTES[name] || (!LIVE_FILES.has(name) && fs.existsSync(path.join(rootPath, name + '.html')));
+  if (isDownPage) return res.redirect(302, '/');
+  next();
 });
 
 // ── SEO ──
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain').send(`User-agent: *\nDisallow: /admin\nDisallow: /api/\nSitemap: ${SITE}/sitemap.xml\n`);
 });
+app.get('/llms.txt', (req, res) => {
+  const posts = livePosts().map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${(p.excerpt || '').replace(/\s+/g, ' ').trim()}`).join('\n');
+  res.type('text/plain; charset=utf-8').send(`# ENTHALPY Reformer Pilates Studio
+
+> ENTHALPY is a reformer Pilates studio for men and women opening soon in Defence Colony, New Delhi, India. Small classes of up to 12 on spring-loaded reformers, taught by certified instructors. The studio is currently taking a pre-launch waitlist.
+
+- Location: Defence Colony, New Delhi, India
+- Status: opening soon; classes, timetable, pricing, instructors and studio details will be published before launch
+- Planned hours: daily 6:30 AM to 9:00 PM
+- Phone / WhatsApp: +91 95899 92237
+- Email: admin@enthalpypilatesstudio.com
+
+## Pages
+
+- [Home](${SITE}/): About the studio and how to join the waitlist
+- [New Here](${SITE}/new-here): What to expect from a first reformer Pilates class
+- [Blog](${SITE}/blog): Articles on Pilates technique, the science of the reformer and training
+
+## Blog articles
+
+${posts}
+`);
+});
 app.get('/sitemap.xml', (req, res) => {
-  const pages = ['/', '/new-here', '/blog', '/about', '/philosophy', '/contact', '/faq', '/pilates-for-men', '/pilates-for-women', '/cancellation-policy'];
+  const pages = ['/', '/new-here', '/blog']; // coming-soon pages are noindex, so they stay out
   const urls = [
     ...pages.map((p) => `<url><loc>${SITE}${p}</loc></url>`),
     ...livePosts().map((p) => `<url><loc>${SITE}/blog/${p.slug}</loc><lastmod>${(p.updatedAt || p.createdAt || '').slice(0, 10)}</lastmod></url>`)
@@ -297,16 +329,12 @@ app.get('/sitemap.xml', (req, res) => {
 // ── Static site ──
 app.use('/assets', express.static(path.join(rootPath, 'assets'), { maxAge: '7d' }));
 
-const pageRoutes = {
-  '/': 'index.html', '/new-here': 'new-here.html', '/pilates-for-men': 'pilates-for-men.html',
-  '/pilates-for-women': 'pilates-for-women.html', '/first-visit': 'first-visit.html', '/about': 'about.html',
-  '/philosophy': 'philosophy.html', '/contact': 'contact.html', '/faq': 'faq.html',
-  '/cancellation-policy': 'cancellation-policy.html'
-};
+const pageRoutes = { '/': 'index.html', '/new-here': 'new-here.html' };
 for (const [route, file] of Object.entries(pageRoutes)) {
   app.get(route, (req, res) => res.sendFile(path.join(rootPath, file)));
 }
-app.use(express.static(rootPath, { index: false, extensions: ['html'], dotfiles: 'ignore' }));
+// Root files such as favicon.ico and site.webmanifest (pages are routed above).
+app.use(express.static(rootPath, { index: false, dotfiles: 'ignore' }));
 
 // A post published at the old root URL (e.g. /what-is-pilates) → its /blog/ address.
 app.get('/:slug', (req, res, next) => {

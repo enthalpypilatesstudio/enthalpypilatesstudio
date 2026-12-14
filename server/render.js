@@ -69,9 +69,9 @@ export function footerHtml() {
   return `<footer class="foot"><div class="wrap">
     <div class="top">
       <div style="display: flex; flex-direction: column; gap: 22px"><img src="/assets/667845f9-9196-422c-b265-323774e8e33f.svg" alt="ENTHALPY" style="height: 28px; width: auto; align-self: flex-start"><span style="font-size: 12px; font-weight: 500; letter-spacing: .3em; color: #D7C9B8">MOVEMENT. ENERGY. TRANSFORMATION.</span><span style="font-size: 14px; line-height: 1.7">Defence Colony, New Delhi<br>Opening soon · Daily 6:30 AM – 9:00 PM<br>+91 95899 92237</span></div>
-      <div><h4>Studio</h4><ul><li><a href="/about">About</a></li><li><a href="/philosophy">Philosophy</a></li><li><a href="/new-here">New Here</a></li><li><a href="/blog">Blog</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="/">Home</a></li><li><a href="/new-here">New Here</a></li><li><a href="/blog">Blog</a></li></ul></div>
       <div><h4>Coming soon</h4><ul><li><a href="/classes">Classes</a></li><li><a href="/timetable">Timetable</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/instructors">Instructors</a></li><li><a href="/studio">Studio</a></li></ul></div>
-      <div><h4>Help</h4><ul><li><a href="/contact">Contact</a></li><li><a href="/faq">FAQ</a></li><li><a href="/cancellation-policy">Cancellation policy</a></li><li><a href="mailto:admin@enthalpypilatesstudio.com">admin@enthalpypilatesstudio.com</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="https://wa.me/919589992237" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+919589992237">+91 95899 92237</a></li><li><a href="mailto:admin@enthalpypilatesstudio.com">admin@enthalpypilatesstudio.com</a></li></ul></div>
     </div>
     <div class="bot"><span>© 2026 ENTHALPY. All rights reserved.</span><span><a href="https://wa.me/919589992237" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+919589992237">+91 95899 92237</a></span></div>
   </div></footer>`;

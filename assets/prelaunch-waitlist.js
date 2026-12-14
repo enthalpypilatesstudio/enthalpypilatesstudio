@@ -113,12 +113,10 @@
         <a href="/instructors" onclick="window.closeMobileMenu()"><span>Instructors <small class="soon">Soon</small></span><span class="n">05</span></a>
         <a href="/studio" onclick="window.closeMobileMenu()"><span>Studio <small class="soon">Soon</small></span><span class="n">06</span></a>
         <a href="/blog" onclick="window.closeMobileMenu()"><span>Blog</span><span class="n">07</span></a>
-        <a href="/about" onclick="window.closeMobileMenu()"><span>About</span><span class="n">08</span></a>
       </nav>
 
       <div class="mobile-nav-quick-links">
-        <a href="/contact" onclick="window.closeMobileMenu()">Contact</a>
-        <a href="/faq" onclick="window.closeMobileMenu()">FAQ</a>
+        <a href="/blog" onclick="window.closeMobileMenu()">Blog</a>
         <a href="https://wa.me/919589992237?text=Hi%20ENTHALPY%20Studio%2C%20I%20would%20like%20to%20know%20more%20about%20the%20Defence%20Colony%20waitlist." target="_blank" rel="noopener">WhatsApp</a>
         <a href="tel:+919589992237">Call</a>
       </div>
