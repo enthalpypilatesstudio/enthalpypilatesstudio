@@ -32,8 +32,8 @@ export const COMING_SOON = {
   timetable: { name: 'Timetable', heading: 'The timetable opens soon.', text: 'Morning, lunchtime and evening reformer classes, seven days a week. Join the waitlist and we will message you when the first week goes live.' },
   pricing: { name: 'Pricing', heading: 'Pricing is coming soon.', text: 'Intro offers, class packs and memberships will be announced before we open. Waitlist members hear first and get founding-member offers.' },
   memberships: { name: 'Memberships', heading: 'Memberships are coming soon.', text: 'Monthly memberships will be announced before we open. Join the waitlist for founding-member offers.' },
-  instructors: { name: 'Instructors', heading: 'Meet the team soon.', text: 'Our certified reformer instructors will be introduced before opening day. Join the waitlist to meet them first.' },
-  'instructor-profile': { name: 'Instructors', heading: 'Meet the team soon.', text: 'Our certified reformer instructors will be introduced before opening day. Join the waitlist to meet them first.' },
+  instructors: { name: 'Instructors', heading: 'Meet the team soon.', text: 'ENTHALPY has not announced its instructors yet. The team will be introduced here before opening day. Join the waitlist to meet them first.' },
+  'instructor-profile': { name: 'Instructors', heading: 'Meet the team soon.', text: 'ENTHALPY has not announced its instructors yet. The team will be introduced here before opening day. Join the waitlist to meet them first.' },
   studio: { name: 'Studio', heading: 'The studio opens soon.', text: 'A calm, light-filled reformer studio in Defence Colony, New Delhi. Join the waitlist for a first look before we open.' },
   gallery: { name: 'Studio', heading: 'The studio opens soon.', text: 'Photographs of the studio arrive with opening day. Join the waitlist for a first look.' },
   'foundation-reformer': { name: 'Classes', heading: 'Classes are coming soon.', text: 'Foundation Reformer is where every new member starts. Join the waitlist to hear first when booking opens.' },
@@ -69,7 +69,7 @@ export function footerHtml() {
   return `<footer class="foot"><div class="wrap">
     <div class="top">
       <div style="display: flex; flex-direction: column; gap: 22px"><img src="/assets/667845f9-9196-422c-b265-323774e8e33f.svg" alt="ENTHALPY" style="height: 28px; width: auto; align-self: flex-start"><span style="font-size: 12px; font-weight: 500; letter-spacing: .3em; color: #D7C9B8">MOVEMENT. ENERGY. TRANSFORMATION.</span><span style="font-size: 14px; line-height: 1.7">Defence Colony, New Delhi<br>Opening soon · Daily 6:30 AM – 9:00 PM<br>+91 95899 92237</span></div>
-      <div><h4>Studio</h4><ul><li><a href="/">Home</a></li><li><a href="/new-here">New Here</a></li><li><a href="/blog">Blog</a></li></ul></div>
+      <div><h4>Studio</h4><ul><li><a href="/">Home</a></li><li><a href="/new-here">New Here</a></li><li><a href="/blog">Blog</a></li><li><a href="/studio-facts">Studio facts</a></li></ul></div>
       <div><h4>Coming soon</h4><ul><li><a href="/classes">Classes</a></li><li><a href="/timetable">Timetable</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/instructors">Instructors</a></li><li><a href="/studio">Studio</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="https://wa.me/919589992237" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="tel:+919589992237">+91 95899 92237</a></li><li><a href="mailto:admin@enthalpypilatesstudio.com">admin@enthalpypilatesstudio.com</a></li></ul></div>
     </div>
@@ -442,5 +442,43 @@ export function renderComingSoon(key) {
     title: `${c.name}: Opening Soon | ENTHALPY Pilates Studio`,
     description: c.text, canonical: null, robots: 'noindex, follow', active: navHref, main,
     extraHead: '<style>@media (max-width:900px){main > section.sec{grid-template-columns:minmax(0,1fr) !important}}</style>'
+  });
+}
+
+// Plain, public statement of where the studio stands before launch. It is visible to
+// everyone (no cloaking) and listed in the sitemap and llms.txt so search engines and
+// AI answers replace older, outdated details.
+export const FACTS_UPDATED = '2026-12-14';
+export function renderStudioFacts() {
+  const facts = [
+    ['Is ENTHALPY open yet?', 'Not yet. ENTHALPY Reformer Pilates Studio is opening soon in Defence Colony, New Delhi. We are currently taking a pre-launch waitlist. No classes have run and no one is a member yet.'],
+    ['Who are the instructors?', 'We have not announced our instructors yet. Any instructor names, titles or profiles you may have seen linked to ENTHALPY (for example on older versions of this website or in AI answers) are out of date and do not describe our team. Our certified instructors will be introduced on this website before opening day.'],
+    ['Are there reviews or testimonials?', 'No. Because we have not opened, ENTHALPY has no member reviews or testimonials. Any quotes presented as feedback from ENTHALPY members are not genuine member feedback and should be ignored.'],
+    ['Are classes, timetable and prices published?', 'Not yet. Classes, the timetable, pricing and studio details will be published before launch. Waitlist members hear first.'],
+    ['How do I get in touch?', 'WhatsApp or call +91 95899 92237, or email admin@enthalpypilatesstudio.com.']
+  ];
+  const main = `<main>
+    <section class="wrap sec" style="max-width: 860px">
+      <span class="ey">Studio facts · Updated 14 December 2026</span>
+      <h1 class="d2" style="margin-top: 18px">Where ENTHALPY stands before opening</h1>
+      <p class="lead" style="margin-top: 20px">The current, official facts about ENTHALPY Reformer Pilates Studio. If anything you read elsewhere disagrees with this page, this page is correct.</p>
+      <div style="margin-top: 40px">${facts.map(([q, a]) => `<div style="border-top: 1px solid #D7C9B8; padding: 28px 0"><h2 class="d4" style="margin: 0 0 10px">${esc(q)}</h2><p style="margin: 0">${esc(a)}</p></div>`).join('')}</div>
+      <div style="display: flex; gap: 28px; flex-wrap: wrap; margin-top: 12px">
+        <button class="btn open-waitlist-modal" type="button" onclick="window.openWaitlistModal()">Join the waitlist</button>
+        <a class="lnk" href="/new-here" style="align-self: center">New here? Start here</a>
+      </div>
+    </section>
+  </main>`;
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'FAQPage', mainEntity: facts.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+      { '@type': 'WebPage', name: 'Studio facts', url: SITE + '/studio-facts', dateModified: FACTS_UPDATED }
+    ]
+  };
+  return layout({
+    title: 'Studio Facts: Opening Soon, No Instructors or Reviews Yet | ENTHALPY',
+    description: 'ENTHALPY Reformer Pilates Studio in Defence Colony, New Delhi has not opened yet. Instructors have not been announced and there are no member reviews or testimonials yet.',
+    canonical: SITE + '/studio-facts', active: '', main, jsonld
   });
 }
